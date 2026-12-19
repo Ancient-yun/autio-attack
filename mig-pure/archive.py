@@ -1,4 +1,4 @@
-"""Validate the fresh P arm and pair it with immutable controls."""
+"""Validate a fresh bridge arm and pair it with immutable controls."""
 import sys
 import math
 import shutil
@@ -39,7 +39,7 @@ def finish(k):
     except OSError as e:
         log('archive_warning',clip=k,detail=str(e))
     save(Path('archives')/(k+'.json'),dict(sha256=h,location=loc,**record))
-    log('paired',clip=k,gain=record['M_minus_P'],sha=h)
+    log('paired',clip=k,gain=record['M_minus_'+SPEC['arms'][0]],sha=h)
 
 
 if __name__ == '__main__':

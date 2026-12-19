@@ -30,13 +30,16 @@ def waveform(k,a):
     assert sha(p)==rec['input'] and sha(d/'vocals.wav')==rec['voice']
     assert sf.info(p).frames==int(rows[k]['samples'])==sf.info(d/'vocals.wav').frames
     return p,d/'vocals.wav'
-def run_arm(k,a,net,pipe):
+def run_arm(k,a,net,pipe,donor=None):
     is_cache=a=='donor'
     row=rows[k]
-    subject=row['donor'] if is_cache else k
+    subject=(donor or row['donor']) if is_cache else k
     folder=Path('out')/k
+    if donor is not None:
+        assert is_cache and donor != k and donor in SPEC['donors'][k]
+        folder=folder/'cache'/donor
     folder.mkdir(exist_ok=True,parents=True)
-    cache=folder/'cache'
+    cache=folder if donor is not None else folder/'cache'
     cache.mkdir(exist_ok=True)
     target=folder/(a+'.mp4')
     record=folder/(a+'-render.json')
@@ -44,6 +47,7 @@ def run_arm(k,a,net,pipe):
     total=int(row['blocks16'])
     if record.exists():
         saved=read(record)
+        assert saved['subject']==subject and saved['clip']==k and saved['arm']==a
         assert sha(src)==saved['audio'] and sha(target)==saved['video'] and sha(voc)==saved['voice']
         if is_cache:assert all((cache/f"{j:02d}.pt").exists() for j in range(total))
         log("already_rendered",clip=k,arm=a)
@@ -121,6 +125,10 @@ def main():
     validate_gpu()
     net,pipe,_=get_net(BASE/'hallo',read('config.json'))
     for a in sys.argv[2:]:
-        assert a in ['donor','P']
-        run_arm(k,a,net,pipe)
+        assert a=='donor' or a in SPEC['arms']
+        if a=='donor' and 'donors' in SPEC:
+            for subject in SPEC['donors'][k]:
+                run_arm(k,a,net,pipe,donor=subject)
+        else:
+            run_arm(k,a,net,pipe)
 if __name__=='__main__':main()

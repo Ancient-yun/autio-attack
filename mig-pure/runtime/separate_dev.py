@@ -6,7 +6,7 @@ arms=sys.argv[2]
 ids=slots[who] if who in slots and arms=='C' and len(sys.argv)==3 else [who]
 if len(sys.argv)>3: ids=sys.argv[3:]
 assert all(k in rows for k in ids)
-assert set(arms)<=set("P")
+assert set(arms)<=set(SPEC['arms'])
 cache=ROOT/'cache'/('sep-'+who)
 cache.mkdir(parents=True,exist_ok=True)
 model=ROOT/'sep_models'/'Kim_Vocal_2.onnx'

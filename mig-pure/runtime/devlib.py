@@ -16,7 +16,8 @@ SPEC=read('protocol.json')
 rows={x['clip']:x for x in csv.DictReader(Path('clips.csv').open(encoding='utf-8-sig'))}
 slots=SPEC['slots']
 def where():
-    return next(k for k in slots if socket.gethostname().startswith('jupyter-fb-early-'+k+'-'))
+    prefix=SPEC.get('host_prefix','jupyter-fb-early-')
+    return next(k for k in slots if socket.gethostname().startswith(prefix+k+'-'))
 def log(stage,**row):print(json.dumps(dict(stage=stage,time=time.time(),**row),allow_nan=False),flush=True)
 def clean(k):
     p=BASE/(k+'_clean.wav')
@@ -27,7 +28,7 @@ assert len(rows)==50 and all(x['split']=='eval' and x['stage']=='evaluation' for
 assert sha('clips.csv')==SPEC['manifest_sha256']['clips.csv']
 assert sha('config.json')==SPEC['source_sha256']['visual-a40-pgd200-01/data/config.json']
 assert sum(int(x['blocks16']) for x in rows.values())==404
-assert SPEC['updates']==50 and SPEC['arms']==['P']
+assert SPEC['updates']==50 and SPEC['arms'] in (['P'],['D'])
 
 assert SPEC['loss']=='flow_bridge_only'
 for f,h in read('source_hashes.json').items():assert sha(f)==h,f

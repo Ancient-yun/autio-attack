@@ -18,6 +18,7 @@ of 0.004. The MUTE baseline uses the same 50-update budget as the other conditio
 | M | [MUTE](https://github.com/jindl465/MUTE) | None |
 | H | MUTE plus harmonic bridge | 8, 16, 24, 32 |
 | P | Harmonic bridge alone | 1, 3, 5, 7 |
+| D (additional version) | Mean harmonic bridge loss over multiple donor portraits | 1, 3, 5, 7 |
 
 For P, each update selects one 16-frame block and one cached state from the original-audio
 trajectory. The bridge compares the predicted latent with a harmonic interpolation inside
@@ -30,12 +31,31 @@ Positive M−P and H−P differences indicate lower confidence for P. SNR and ST
 use P minus the reference. All measured pairs are included. H and P differ in both the
 loss and the step schedule, so this comparison cannot isolate either change.
 
+## Multi-portrait extension
+
+[D](mig-multi/README.md) tests whether optimizing one waveform against multiple
+portraits transfers better to the matched portrait held out for that clip. D uses
+the same initialization, block schedule and waveform bounds as P. Each donor
+has its own clean trajectory, lip mask and harmonic target. The optimizer averages
+waveform gradients over donors **before** taking their sign and updates the single
+waveform once. Four donors are the default, giving four times as many gradient
+evaluations per update as P. This is a new experimental condition with no reported
+performance results. The existing P protocol and results stay separate.
+
+Preview the assignments without models or run the synthetic tests with PyTorch.
+
+```sh
+python -X utf8 -I mig-multi/build.py --donors 4
+python -X utf8 -I mig-multi/test_multi.py -v
+```
+
 ## Source map
 
 | Directory | Purpose |
 | --- | --- |
+| [mig-multi](mig-multi/) | D protocol builder, multi-portrait gradient calculation, paired P/D comparison and [Korean run guide](mig-multi/README.md) |
 | [mig-pure](mig-pure/) | [Waveform optimization](mig-pure/fit_pure.py), [protocol](mig-pure/protocol.json), launch scripts, validation and collection |
-| [mig-pure/runtime](mig-pure/runtime/) | Files generated for the P run, including the [trajectory capture and renderer](mig-pure/runtime/render_dev.py) |
+| [mig-pure/runtime](mig-pure/runtime/) | Runtime adapted from P for both P and D, including the [trajectory capture and renderer](mig-pure/runtime/render_dev.py) |
 | [mig-eval50](mig-eval50/) | [C/M/H protocol](mig-eval50/protocol.json), [evaluation manifest](mig-eval50/clips.csv), paired metrics and exports |
 | [mig-dev](mig-dev/) | Development conditions, [combined loss](mig-dev/fit_dev.py) and attention analysis |
 | [mig-probe](mig-probe/) | Initial probes, environment scripts and source bundling |

@@ -20,7 +20,7 @@ def main(k):
     result=read(rec) if rec.exists() else {}
     for label in ('original','matching'):
         dest=result.setdefault(label,{})
-        for a in 'P':
+        for a in SPEC['arms']:
             v=videos/(a+'.mp4')
             wav=clean(k) if label=='original' or a=='C' else videos/a/'050.wav'
             assert sha(v)==q[a]['video'] and sha(wav)==q['C' if label=='original' else a]['audio']

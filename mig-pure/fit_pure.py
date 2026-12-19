@@ -24,7 +24,10 @@ def signal(file, n):
 
 
 class Pure:
+    arm = 'P'
+
     def __init__(self, k):
+        assert SPEC['arms'] == [self.arm]
         self.clip = k
         row = rows[k]
         self.out = Path('out') / k
@@ -63,11 +66,45 @@ class Pure:
         version.update(clean=sha(self.file), vocal=sha(voc), donor=sha(Path('prep')/row['donor']/'face.safetensors'))
         assert version['donor'] == prev['donor_sha']
         self.common = dict(clip=k, donor=row['donor'], frames=self.frames, samples=self.samples,
-                           blocks=self.blocks, arm='P', seed=42, steps=40, updates=50, loss='flow_bridge_only',
+                           blocks=self.blocks, arm=self.arm, seed=42, steps=40, updates=50, loss='flow_bridge_only',
                            kl=0, embedding=0, stft=0, epsilon=.004, alpha=.0002, actual_bound=.003999,
                            initial_sha=initial_sha, version=version, schedule=self.plan, probe=self.probes)
-        save(self.out/'fit-config.json', self.common)
+        self.common.update(self.extra_metadata())
+        config = self.out/'fit-config.json'
+        if config.exists():
+            assert read(config) == self.common, 'Refusing to mix different fit configurations'
+        else:
+            save(config, self.common)
         log('fit_ready', clip=k, blocks=self.blocks, indices=INDICES, loss=self.common['loss'])
+
+    def extra_metadata(self):
+        return {}
+
+    @torch.no_grad()
+    def read_block(self, path, subject, b):
+        d = torch.load(path, weights_only=True)
+        assert d['seed'] == 42 and d['clip'] == self.clip and d['subject'] == subject
+        assert d['src'] == sha(self.file) and d['index'] == b and d['valid'] == min(self.frames-16*b, 16)
+        assert len(d['banks']) == len(self.layers) and set(d['states']) == set(INDICES)
+        ts = [int(d['states'][i][1].item()) for i in INDICES]
+        assert ts == [974, 924, 874, 824]
+        return d
+
+    @torch.no_grad()
+    def load_block(self, path, subject, region, b):
+        d = self.read_block(path, subject, b)
+        valid = torch.arange(16, device='cuda') < d['valid']
+        if b == 0:
+            valid[0] = False
+        mask = region[None] & valid[:,None,None]
+        fb = HarmonicFlowBridge(d['clean'], mask, temporal_weight=0., preserve_first=False,
+                                tolerance=1e-5, max_iterations=2000)
+        assert torch.equal(fb.solution.active_mask[0], mask) and fb.solution.residual <= 1e-5
+        d['fb'] = fb
+        log('endpoint', clip=self.clip, subject=subject, block=b,
+            timesteps=[int(d['states'][i][1]) for i in INDICES],
+            rows=int(mask.sum()), residual=fb.solution.residual)
+        return d
 
     @torch.no_grad()
     def cache_blocks(self, row):
@@ -75,23 +112,9 @@ class Pure:
         assert 0 < region.sum() < 4096
         count = 0
         for b in range(self.blocks):
-            d = torch.load(self.out/'cache'/f'{b:02d}.pt', weights_only=True)
-            assert d['seed'] == 42 and d['clip'] == self.clip and d['subject'] == row['donor']
-            assert d['src'] == sha(self.file) and d['index'] == b and d['valid'] == min(self.frames-16*b, 16)
-            assert len(d['banks']) == len(self.layers) and set(d['states']) == set(INDICES)
-            ts = [int(d['states'][i][1].item()) for i in INDICES]
-            assert ts == sorted(set(ts), reverse=True) and min(ts) > 799
-            valid = torch.arange(16, device='cuda') < d['valid']
-            if b == 0:
-                valid[0] = False
-            mask = region[None] & valid[:,None,None]
-            fb = HarmonicFlowBridge(d['clean'], mask, temporal_weight=0., preserve_first=False,
-                                    tolerance=1e-5, max_iterations=2000)
-            assert torch.equal(fb.solution.active_mask[0], mask) and fb.solution.residual <= 1e-5
-            count += int(valid.sum())
-            d['fb'] = fb
+            d = self.load_block(self.out/'cache'/f'{b:02d}.pt', row['donor'], region, b)
+            count += d['valid'] - int(b == 0)
             self.trajectory.append(d)
-            log('endpoint', clip=self.clip, block=b, timesteps=ts, rows=int(mask.sum()), residual=fb.solution.residual)
         assert count == self.frames-1
 
     def embed(self, s, b):
@@ -104,8 +127,8 @@ class Pure:
         assert emb.shape == (1, self.blocks*16, 12, 768)
         return self.net.audioproj(emb[:,self.indices[16*b:16*b+16]].half())
 
-    def loss(self, delta, b, j):
-        d = self.trajectory[b]
+    def loss(self, delta, b, j, data=None):
+        d = self.trajectory[b] if data is None else data
         activate([(m,fn,bank) for (m,fn,_),bank in zip(self.layers,d['banks'],strict=True)])
         inp, t = d['states'][j]
         cond = self.embed(self.vocal+delta,b)
@@ -121,8 +144,16 @@ class Pure:
     def probe(self, delta):
         return [float(self.loss(delta,b,j)) for b,j in self.probes]
 
+    def gradient(self, delta, b, j):
+        x = delta.detach().requires_grad_(True)
+        term = self.loss(x,b,j)
+        g, = torch.autograd.grad(term*16,x)
+        data = self.trajectory[b]
+        return g.float()/16, dict(timestep=int(data['states'][j][1]), bridge=term.item(),
+                                  valid_rows=data['fb'].clean_rows.shape[0])
+
     def optimize(self):
-        folder = self.out/'P'
+        folder = self.out/self.arm
         folder.mkdir(exist_ok=True)
         state = folder/'state.pt'
         d, start = self.initial.clone(), 0
@@ -134,18 +165,12 @@ class Pure:
             tic = time.monotonic()
             torch.cuda.reset_peak_memory_stats()
             b, j = self.plan[i]
-            x = d.detach().requires_grad_(True)
-            term = self.loss(x,b,j)
-            # Same mixed-precision gradient scaling as the paired run, undone before projection.
-            g, = torch.autograd.grad(term*16,x)
-            g = g.float()/16
+            g, metrics = self.gradient(d,b,j)
             rms = grad_norm(g)
             d = (d-.0002*g.sign()).clamp(-.003999,.003999)
             d = (self.x+d).clamp(-1,1)-self.x
-            data = self.trajectory[b]
-            stats = dict(clip=self.clip,arm='P',update=i+1,block=b,index=j,
-                         timestep=int(data['states'][j][1]),bridge=term.item(),bridge_rms=rms,
-                         valid_rows=data['fb'].clean_rows.shape[0],linf=float(d.abs().max()))
+            stats = dict(clip=self.clip,arm=self.arm,update=i+1,block=b,index=j,
+                         bridge_rms=rms,linf=float(d.abs().max()),**metrics)
             assert stats['linf'] <= .004 and rms > 0 and math.isfinite(rms)
             if i+1 in (1,5,10,25,50):
                 p = folder/f'{i+1:03d}.wav'
@@ -159,11 +184,11 @@ class Pure:
             torch.save(dict(common=self.common,update=i+1,delta=d.cpu()),tmp)
             tmp.replace(state)
             log('update',**stats)
-            del term, g, x
+            del g
         assert sha(folder/'050.wav') == read(folder/'050.json')['sha']
-        save(folder/'result.json',dict(arm='P',completed=50,sha=sha(folder/'050.wav'),
+        save(folder/'result.json',dict(arm=self.arm,completed=50,sha=sha(folder/'050.wav'),
              probe=self.probe(d),probe_clean=self.probe(torch.zeros_like(d))))
-        log('arm_complete',clip=self.clip,arm='P',updates=50)
+        log('arm_complete',clip=self.clip,arm=self.arm,updates=50)
 
 
 if __name__ == '__main__':

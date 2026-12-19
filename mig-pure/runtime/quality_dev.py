@@ -43,7 +43,7 @@ def measure(k):
     q={}
     opts=mp.tasks.vision.FaceLandmarkerOptions(base_options=mp.tasks.BaseOptions(model_asset_path='face.task'),num_faces=1)
     with mp.tasks.vision.FaceLandmarker.create_from_options(opts) as det:
-        for a in "CP":
+        for a in ['C', *SPEC['arms']]:
             v=folder/(a+'.mp4')
             p=clean(k) if a=='C' else folder/a/'050.wav'
             src=read(folder/(a+'-render.json'))
