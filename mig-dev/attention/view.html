@@ -1,0 +1,213 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>입 주변에서 달라진 음성 토큰 가중치 · 0036과 0077</title>
+<style>
+:root{--ink:var(--foreground,#192d40);--sub:var(--muted-foreground,#516579);--line:var(--border,#dce2e6);--paper:var(--card,#f5f8fa);--m:#6976bc;--h:#038978;--font:var(--font-sans,system-ui,'Malgun Gothic',sans-serif)}
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;font:15px/1.65 var(--font);color:var(--ink);word-break:keep-all;font-variant-numeric:tabular-nums}
+p{margin:7px 0 13px}h1,h2,h3{line-height:1.32;letter-spacing:-.04em}h1{font-size:clamp(23px,4vw,35px);margin:7px 0 14px}h2{font-size:21px;margin:28px 0 12px}h3{font-size:16px;margin:8px 0}
+small,.note{color:var(--sub);font-size:13px}header{margin-top:24px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.12em;color:var(--h)}.controls,.top,.flex,.legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.controls{justify-content:space-between;margin:10px 0}.switch{display:inline-flex;flex-wrap:wrap;gap:4px}
+button,select{color:var(--ink);font:600 13px var(--font);padding:8px 12px;border:1px solid var(--line);background:transparent;border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:#11695f;color:white;border-color:#11695f}label{font-size:13px;display:inline-flex;gap:5px;align-items:center}
+input{accent-color:#098c7d}input[type=range]{width:88px}button:hover,select:hover{border-color:var(--h)}button:focus-visible{outline:2px solid var(--h)}
+.flex{gap:14px}.legend{gap:7px;justify-content:flex-end;font-size:12px;color:var(--sub)}.legend i{height:9px;width:110px;border-radius:4px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}figure{margin:0;position:relative}canvas{width:100%;aspect-ratio:1;display:block;border-radius:10px}
+figcaption{text-align:center;font-size:14px;margin-bottom:4px;font-weight:670}.value{position:absolute;bottom:7px;left:7px;font:650 13px/1.2 var(--font);border-radius:5px;padding:4px 7px;background:rgba(12,27,42,.89);color:white}
+.clip{font-weight:760;letter-spacing:.02em}.row{margin:8px 0 13px}.rowhead{display:flex;align-items:center;justify-content:space-between;margin:5px 0;gap:10px}
+.rowhead span:last-child{font-size:13px;color:var(--sub);text-align:right}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{padding:16px;border:1px solid var(--line);border-radius:var(--radius,12px)}.m{color:var(--m)}.h{color:var(--h)}
+.description{font-size:14px;min-height:22px}.rule{margin:22px 0;border-top:1px solid var(--line)}.scroll{overflow-x:auto}
+table{font-size:14px;border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--sub);font-weight:600}th:first-child,td:first-child{text-align:left}
+.bar{display:grid;grid-template-columns:58px 1fr 62px;gap:10px;align-items:center;font-size:13px;margin:4px 0}.bar i{height:10px;display:block;border-radius:3px}
+.bar b{text-align:right}.tl svg{width:100%;display:block;height:auto}.chip{font-size:12px;letter-spacing:0;font-weight:600}
+details{margin:20px 0 25px;border-top:1px solid var(--line);padding:15px 0;font-size:14px}summary{font-weight:700;cursor:pointer}
+code{overflow-wrap:anywhere;word-break:break-all;font-size:12px}
+.mini{font-size:14px}.mini .controls{margin:0 0 5px}.mini .row{margin:4px 0 8px}.mini figcaption{font-size:13px}.mini .note,.mini .description{margin:4px 0;font-size:12px}.mini .rowhead{margin:3px 0}
+.mini .cols{gap:12px}.mini .bar{grid-template-columns:19px 1fr 56px;gap:6px;font-size:12px}
+@media(max-width:650px){body{font-size:14px}.cols{grid-template-columns:1fr}.mini .cols{grid-template-columns:1fr 1fr}.gallery{gap:5px}figcaption,.mini figcaption{font-size:11px;white-space:nowrap}
+.rowhead span:last-child{font-size:11px}.value{font-size:11px;bottom:4px;left:4px;padding:3px 4px}
+canvas{border-radius:6px}button,select{font-size:12px;padding:7px 8px}h2{font-size:19px}.legend i{width:86px}.mini .bar{grid-template-columns:13px 1fr 48px;font-size:11px}}
+/* Document layout is omitted from the embedded figure. */
+<!--FULL-->
+body{padding:14px 22px 28px} @media(max-width:550px){body{padding:8px 12px}}
+<!--END-->
+</style></head><body>
+<!--FULL-->
+<header><div class="eyebrow">TH1KH &nbsp; / &nbsp; HALLO &nbsp; · &nbsp; CROSS-ATTENTION</div>
+<h1>두 클립 모두 입 주변에 집중했지만,<br>음성 토큰의 가중치는 다르게 바뀌었습니다.</h1>
+<p>0036에서 Flow Bridge는 원음과 비교한 입 주변 분포 변화가 MUTE보다 <b>32.8% 컸습니다.</b> 0077에서는 <b>2.9% 작았습니다.</b> 두 클립의 전체 영상에서도 원음과의 립싱크가 더 크게 약해진 방법은 각각 Flow Bridge와 MUTE였습니다.</p>
+<small>한강 gdebug02 &nbsp; · &nbsp; GH200 한 장 &nbsp; · &nbsp; 2026.12.18 &nbsp; · &nbsp; 두 사례의 탐색적 분석</small></header>
+<h2>01 &nbsp; 얼굴 위에서 비교하기</h2>
+<p class="note">두 클립에서 각각 16~31번 프레임을 분석했습니다. 이 구간은 25 fps에서 0.64초부터 1.28초 직전까지입니다. 모델이 각 위치에서 32개 음성 토큰에 준 가중치를 확인할 수 있습니다.</p>
+<!--END-->
+<div class="controls">
+<div class="switch" role="group" aria-label="지도 선택">
+<button data-mode="peak" aria-pressed="true">집중도</button><button data-mode="js">분포 변화</button><button data-mode="delta">집중도 증감</button>
+<!--FULL--><button data-mode="entropy">엔트로피</button><button data-mode="branch">마스크 적용 후</button><!--END-->
+</div>
+<div class="legend"><span id="lo"></span><i id="grad"></i><span id="hi"></span></div></div>
+<!--FULL-->
+<div class="controls">
+<div class="flex">
+<label>프레임 <select id="frame"><option value="-1">16~31 평균</option></select></label>
+<label>확산 인덱스 <select id="step"><option value="-1">4개 평균</option><option value="0">8 · t=799</option><option value="1">16 · t=599</option><option value="2">24 · t=399</option><option value="3">32 · t=199</option></select></label>
+</div>
+<div class="flex"><label>지도 농도<input type="range" id="opacity" min="0" max="100" value="100"></label><label><input type="checkbox" id="mask" checked>마스크</label><label><input type="checkbox" id="box">작은 사각형</label></div>
+</div>
+<!--END-->
+<p id="description" class="description"></p>
+<div id="rows"></div>
+<div class="note" id="caption">흰 점선은 입 주변 마스크, 숫자는 내부 평균입니다. 같은 행의 배경은 위치 비교를 위해 원음 영상 23번 프레임으로 고정했습니다.</div>
+<div class="rule"></div>
+<!--FULL--><h2>02 &nbsp; 입 주변 가중치 분포는 얼마나 달라졌나</h2>
+<p>각 위치와 헤드에서 원음과 처리 음성의 토큰 분포를 비교했습니다. Jensen–Shannon 발산이 0이면 두 분포가 같습니다. 막대는 16프레임과 확산 시점 4개를 모두 평균한 값입니다.</p><!--END-->
+<div class="note"><b>원음 대비 입 주변 분포 변화</b> &nbsp;·&nbsp; JS 발산, bit &nbsp;·&nbsp; <span class="m">M = MUTE</span> &nbsp; <span class="h">H = Flow Bridge</span></div>
+<div id="scores" class="cols"></div>
+<!--FULL-->
+<div class="cols">
+<p><b>0036</b> &nbsp; 네 확산 시점 모두에서 H가 원음과 더 달랐습니다. 프레임별로 보면 16개 중 10개에서 H가 M보다 원음과 멀었습니다. H와 M을 직접 비교한 지도에서도 가장 큰 차이가 입 주변 마스크 안에 보입니다.</p>
+<p><b>0077</b> &nbsp; 네 시점 모두에서 H의 차이가 M보다 조금 작았습니다. 프레임별로는 H가 더 큰 경우가 6개였습니다. H와 M을 직접 비교한 지도의 최고점은 입 밖인 왼쪽 머리카락 부근입니다.</p>
+</div>
+<div class="note">입 주변과 그 밖의 평균 분포 변화를 비교하면 원음↔H에서 0036은 1.69배, 0077은 1.54배입니다. 이는 마스크 적용 전의 수치입니다.</div>
+<h2>03 &nbsp; 어느 프레임과 층에서 차이가 컸나</h2>
+<div class="flex"><span class="m">━ 원음 ↔ MUTE</span><span class="h">━ 원음 ↔ Flow Bridge</span><small>입 주변 평균 JS 발산 · bit</small></div>
+<div id="timelines" class="cols tl"></div>
+<p>두 클립 모두 H와 원음의 분포 차이가 가장 컸던 층은 16 × 16 해상도의 <code>up_blocks.1.audio_modules.1</code>이었습니다. 이 층의 평균은 0036에서 0.0501, 0077에서 0.0460입니다. 네 시점을 따로 보아도 이 층이 두 클립에서 매번 가장 컸습니다.</p>
+<p class="note">가로축의 D는 다운샘플링, B는 중간 블록, U는 업샘플링 경로입니다. 16개 층을 실행 순서로 나열했습니다. 그래프에 마우스를 올리면 값이 표시됩니다.</p>
+<h2>04 &nbsp; Attention과 실제 립싱크 비교</h2>
+<div class="scroll"><table><thead><tr><th>클립 · 조건</th><th>집중도</th><th>엔트로피</th><th>시간 표준편차</th><th>출력 RMS</th><th>평균 입 벌림</th><th>전체 SyncNet ↓</th></tr></thead><tbody id="table"></tbody></table></div>
+<p class="note">집중도와 엔트로피, 출력 RMS는 입 주변 평균입니다. 시간 표준편차는 각 확산 시점에서 프레임별 집중도의 표준편차를 구한 뒤 평균했습니다. 입 벌림은 위아래 안쪽 입술 간격을 양 눈 바깥쪽 거리로 나눈 값입니다. SyncNet만 0036 전체 68프레임과 0077 전체 74프레임에 대해 동일한 원음으로 측정했습니다.</p>
+<p><b>0036</b>에서 H의 평균 집중도는 원음보다 1.24%p 낮았고, 엔트로피가 높아졌습니다. 즉 특정 토큰 하나에 쏠리는 정도가 약해졌습니다. 전체 SyncNet은 M보다 0.636 낮았습니다.</p>
+<p><b>0077</b>에서는 H의 집중도가 원음보다 0.40%p 높았습니다. 이 구간에서 H의 입 벌림은 M보다 작았지만 전체 SyncNet은 M보다 0.074 높았습니다. 입을 작게 벌리는 현상과 음성·영상 동기화 저하는 구분해서 보아야 합니다.</p>
+<h2>05 &nbsp; 해석의 한계와 재현 확인</h2>
+<p>세 조건 모두 평균 집중도의 최고점은 입 주변에 남았습니다. 이 두 사례에서 중요한 차이는 최고점의 위치보다 음성 토큰을 선택하는 가중치 분포였습니다. 0036의 결과가 더 좋았던 원인을 이 관측만으로 확정할 수는 없습니다.</p>
+<p><b>마스크 범위도 점검했습니다.</b> 0036의 마스크에는 마이크 일부가 들어갑니다. 두 클립의 원음 23번 프레임에서 입에 맞춰 더 작은 사각형을 수동으로 지정하면, M 대비 H의 분포 변화는 각각 +27.7%와 −4.6%였습니다. 상단에서 작은 사각형을 켜면 위치를 확인할 수 있습니다.</p>
+<details open><summary>측정한 값과 검증 절차</summary>
+<ul>
+<li>공격을 새로 최적화하지 않았습니다. 50회 갱신한 기존 MUTE와 Flow Bridge 음성, 원음에서 각각 분리해 저장한 보컬과 원래 평가 인물 사진을 사용했습니다. 해시를 기존 영상·음성 기록과 대조했습니다.</li>
+<li>시드 42, CFG 3.5, DDIM 40단계로 두 번째 블록을 재생했습니다. 각 조건의 이전 블록 마지막 두 프레임과 저장된 난수 상태를 복원했습니다. 따라서 관측된 차이에는 이전 영상의 영향도 포함됩니다.</li>
+<li>조건부 입술 경로 <code>attn2_2</code>의 실제 Q·K에서 가중치를 복원했습니다. 8개 헤드의 토큰별 최대 가중치를 평균하고 16개 층을 64 × 64로 보간해 동일 가중치로 평균했습니다. 음성 토큰은 여러 시간대의 특징을 투영한 값으로 특정 음소와 일대일 대응하지 않습니다.</li>
+<li>분포 변화는 공간 위치별로 32개 토큰 전체에 대한 밑 2의 JS 발산을 먼저 구한 뒤 헤드·층·시간에 걸쳐 평균합니다. 엔트로피는 log(32)로 나눴습니다. 마스크 적용 후에는 1 × 1 합성곱을 거친 입술 경로의 채널 RMS를 측정했습니다. 이 값은 Attention 확률과 단위가 다릅니다.</li>
+<li>검증한 384건에서 가중치 행의 합과 1의 차이는 최대 3.0 × 10⁻⁷이었습니다. 복원 가중치와 V의 곱을 모델의 실제 출력 투영 직전 값과 비교한 상대 L2 오차는 0.029% 미만이었습니다.</li>
+<li>기존 MIG 실행과 이번 GH200 재생 모두 Wav2Vec2 위치 합성곱의 가중치 두 항목과 masked_spec_embed의 초기화 경고를 남겼습니다. 두 실행을 수치상 동일하다고 전제하지 않았습니다. 저장된 원래 영상 텐서와의 평균 절대 픽셀 오차는 조건별 0.00023~0.00084였습니다. 픽셀 범위는 0~1입니다.</li>
+<li>좌표는 0부터 시작합니다. 입 주변은 기존 64 × 64 마스크의 값이 0.5 이상인 칸으로 0036은 366칸, 0077은 220칸입니다. 색 범위를 벗어난 값은 양 끝 색으로 보입니다. 수치는 원래 값으로 계산했습니다.</li>
+</ul></details>
+<footer class="note">fb-dev8-20261218-0005 &nbsp; · &nbsp; 0036 / 0077 &nbsp; · &nbsp; 이 문서는 네트워크 연결 없이 열 수 있습니다.</footer>
+<!--END-->
+<script>const mini=__MINI__,D=__PAYLOAD__,pal=__PAL__,lim=__LIMIT__;
+const $=s=>document.getElementById(s), ids=['0036','0077'], pairs=['CM','CH','MH'], arms=['C','M','H'];
+const desc={peak:'밝을수록 32개 음성 토큰 중 한 토큰에 더 높은 가중치를 줬습니다.',js:'밝을수록 두 조건의 음성 토큰 가중치 분포가 더 많이 달라졌습니다. 단위는 bit입니다.',delta:'빨강은 집중도 증가, 파랑은 감소입니다. 순서대로 M−C, H−C, H−M입니다.',entropy:'밝을수록 가중치가 여러 음성 토큰에 더 고르게 퍼졌습니다. 최댓값은 1입니다.',branch:'밝을수록 입 주변 마스크와 합성곱을 거친 출력이 큽니다. 마스크가 위치를 제한합니다.'};
+const compact=['원음','MUTE','Flow Bridge'],head=['원음 ↔ M','원음 ↔ H','M ↔ H'],diff=['M − 원음','H − 원음','H − M'];
+const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)), decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+let mode='peak';
+document.body.classList.toggle('mini',mini);
+if(!mini)for(let f=0;f<16;f++)$('frame').add(new Option((16+f)+'번 · '+((16+f)/25).toFixed(2)+'초',String(f)));
+for(const id of ids){
+ const d=D[id],s=d.stat;
+ d.mask=decode(d.m);d.img=new Image();d.img.src=d.ref;
+ for(const [name,v] of Object.entries(d.data)){const [a,b,z]=v;d.data[name]=[a,(b-a)/65535,new Uint16Array(decode(z).buffer)]}
+ $('rows').insertAdjacentHTML('beforeend','<div class="row"><div class="rowhead"><span class="clip">'+id+'</span><span id="info'+id+'"></span></div><div class="gallery">'+[0,1,2].map(j=>'<figure><figcaption id="h'+id+j+'"></figcaption><canvas width="512" height="512" id="c'+id+j+'"></canvas><div class="value" id="v'+id+j+'"></div></figure>').join('')+'</div></div>');
+ const m=s.pairs.CM.js_lip,h=s.pairs.CH.js_lip;
+ $('scores').insertAdjacentHTML('beforeend','<div><b>'+id+'</b> &nbsp;<span class="chip">H '+(h>m?'+':'−')+Math.abs((h/m-1)*100).toFixed(1)+'%</span>'+[m,h].map((v,i)=>'<div class="bar"><span>'+(i?'H':'M')+'</span><i style="background:var(--'+(i?'h':'m')+');width:'+(v/.025*100)+'%"></i><b>'+v.toFixed(5)+'</b></div>').join('')+'</div>');
+}
+function average(d,name){
+ const [a,c,src]=d.data[name],out=new Float64Array(4096),st=mini?0:+$('step').value,fr=mini?0:+$('frame').value;
+ let n=0;
+ for(let i=0;i<(mini?1:64);i++){
+  if(st>=0&&Math.floor(i/16)!==st||fr>=0&&i%16!==fr)continue;
+  n++;for(let j=0;j<4096;j++)out[j]+=src[i*4096+j];
+ }
+ for(let j=0;j<4096;j++)out[j]=a+c*out[j]/n;
+ return out
+}
+function outline(ctx,d){
+ const m=d.mask;ctx.beginPath();
+ for(let i=0;i<m.length;i++){
+  if(!m[i])continue;
+  const x=(i%64)*8,y=Math.floor(i/64)*8;
+  if(!m[i-1]){ctx.moveTo(x,y);ctx.lineTo(x,y+8)}
+  if(!m[i+1]){ctx.moveTo(x+8,y);ctx.lineTo(x+8,y+8)}
+  if(!m[i-64]){ctx.moveTo(x,y);ctx.lineTo(x+8,y)}
+  if(!m[i+64]){ctx.moveTo(x,y+8);ctx.lineTo(x+8,y+8)}
+ }
+ ctx.lineWidth=3;ctx.strokeStyle='#122740';ctx.stroke();
+ ctx.lineWidth=2;ctx.strokeStyle='white';ctx.setLineDash([5,3]);ctx.stroke();ctx.setLineDash([]);
+}
+function draw(){
+ const [lo,hi]=lim[mode],colors=pal[mode].map(rgb);
+ $('description').textContent=desc[mode];
+ $('grad').style.background='linear-gradient(90deg,'+pal[mode].join(',')+')';
+ $('lo').textContent=lo.toFixed(3);$('hi').textContent=hi.toFixed(3);
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ for(const id of ids){
+  const d=D[id],info=$('info'+id);
+  const values=[];
+  for(let j=0;j<3;j++){
+   const name=id+j,field=mode=='delta'?'peak':mode;
+   const map=average(d,(mode=='js'?pairs[j]:mode=='delta'?pairs[j][1]:arms[j])+'_'+field);
+   if(mode=='delta'){
+     const orig=average(d,pairs[j][0]+'_peak');
+     for(let i=0;i<4096;i++)map[i]-=orig[i]
+   }
+   const off=document.createElement('canvas');off.width=off.height=64;
+   const o=off.getContext('2d'),pix=o.createImageData(64,64);
+   let sum=0,num=0,top=0;
+   for(let i=0;i<4096;i++){
+    const v=map[i],r=Math.max(0,Math.min(1,(v-lo)/(hi-lo))),u=r*(colors.length-1),z=Math.min(colors.length-2,Math.floor(u));
+    for(let ch=0;ch<3;ch++)pix.data[4*i+ch]=Math.round(colors[z][ch]*(1-u+z)+colors[z+1][ch]*(u-z));
+    pix.data[4*i+3]=Math.round(255*(mode=='delta'?.11+.77*Math.sqrt(Math.abs(r*2-1)):.20+.65*r));
+    if(d.mask[i]){sum+=v;num++}if(map[i]>map[top])top=i;
+   }
+   o.putImageData(pix,0,0);
+   const cv=$('c'+name),ctx=cv.getContext('2d');
+   ctx.clearRect(0,0,512,512);if(d.img.naturalWidth)ctx.drawImage(d.img,0,0,512,512);
+   ctx.globalAlpha=Math.min(1,(mini?1:+$('opacity').value/100));
+   ctx.drawImage(off,0,0,512,512);ctx.globalAlpha=1;
+   if(mini||$('mask').checked)outline(ctx,d);
+   if(!mini&&$('box').checked){const [l,t,r,b]=d.stat.box.xyxy;ctx.lineWidth=3;ctx.strokeStyle='#5ff9d8';ctx.strokeRect(l,t,r-l,b-t)}
+   const title=(mode=='js'?head:mode=='delta'?diff:compact)[j];
+   $('h'+name).textContent=title; values.push(sum/num);
+   const val=(mode=='delta'&&sum>0?'+':'')+(sum/num).toFixed(5);
+   $('v'+name).textContent=val;cv.setAttribute('aria-label',id+' '+title+' 입 주변 평균 '+val);
+   cv.onmousemove=e=>{const box=cv.getBoundingClientRect(),x=Math.floor(64*(e.clientX-box.left)/box.width),y=Math.floor(64*(e.clientY-box.top)/box.height);cv.title='격자 ('+x+', '+y+')  '+map[64*y+x]?.toFixed(5)};
+  }
+  const r=values[1]===0?0:(values[2]/values[1]-1)*100;
+  info.textContent=mode==='js'?'원음과의 차이  ·  H가 M보다 '+Math.abs((values[1]/values[0]-1)*100).toFixed(1)+'% '+(values[1]>values[0]?'큼':'작음'):mode==='delta'?'H − M  '+(values[2]*100).toFixed(2)+'%p':'M 대비 H  '+(r>0?'+':'')+r.toFixed(1)+'%';
+ }
+}
+for(const el of document.querySelectorAll('[data-mode]'))el.onclick=()=>{mode=el.dataset.mode;draw()};
+for(const el of document.querySelectorAll('input,select'))el.oninput=draw;
+for(const id of ids)D[id].img.onload=draw;
+draw();
+if(!mini){
+ const order=[0,1,2,3,4,5,15,6,7,8,9,10,11,12,13,14];
+ const labels=['D1','D2','D3','D4','D5','D6','B','U1','U2','U3','U4','U5','U6','U7','U8','U9'];
+ function plot(s,type){
+  const layer=type==='layer',xs=layer?labels:labels.map((_,j)=>j+16),ymax=layer?.06:.05;
+  const x=j=>47+j*26.5,y=v=>145-126*v/ymax;
+  let svg='<svg viewBox="0 0 468 180" role="img" aria-label="'+type+' JS 발산"><g style="font-size:12px;fill:var(--sub)">';
+  for(const tick of [0,ymax/2,ymax]){
+   svg+='<text x="37" text-anchor="end" y="'+(y(tick)+4)+'">'+tick.toFixed(3)+'</text><path d="M44 '+y(tick)+'H454" stroke="var(--line)"/>'
+  }
+  xs.forEach((t,j)=>svg+='<text x="'+x(j)+'" y="166" text-anchor="middle">'+t+'</text>');
+  for(const pair of ['CM','CH']){
+    const a=layer?order.map(i=>s.layer_js[pair][i]):s.pairs[pair].lip_by_frame;
+    const color=pair==='CM'?'var(--m)':'var(--h)';
+    svg+='<polyline points="'+a.map((v,i)=>x(i)+','+y(v)).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2.6"/>';
+    a.forEach((v,i)=>svg+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="3.5" fill="'+color+'"><title>'+pair+'  '+xs[i]+' · '+v.toFixed(5)+'</title></circle>')
+  }
+  return svg+'</g></svg>';
+ }
+ for(const id of ids){
+  const s=D[id].stat;
+  $('timelines').insertAdjacentHTML('beforeend','<section><h3>'+id+' · 프레임별</h3>'+plot(s,'time')+'<h3>'+id+' · 층별</h3>'+plot(s,'layer')+'</section>');
+  for(const a of arms){
+   const r=s.arms[a];
+   $('table').insertAdjacentHTML('beforeend','<tr><td>'+id+' · '+a+'</td>'+[r.lip_peak,r.entropy,r.temporal_sd,r.branch,r.gap,r.sync].map((v,j)=>'<td>'+v.toFixed(j===5?3:4)+'</td>').join('')+'</tr>');
+  }
+ }
+}
+</script></body></html>

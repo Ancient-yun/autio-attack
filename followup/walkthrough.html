@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>말소리를 살리면서 입 모양만 고정할 수 있을까? | Hallo 음성 실험</title>
+<style>
+:root{--ink:#172344;--sub:#50607b;--line:#d9e0ed;--mist:#f2f5fb;--blue:#344bcd;--a:#304ed4;--m:#b4401e;--schwa:#007565;--clean:#526483;--panel:#162440;--paper:#fff;--font:"Pretendard","Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;color:var(--ink);font:17px/1.78 var(--font);word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.027em;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1016px;margin:auto;width:calc(100% - 84px)}
+h1,h2,h3,h4,p,figure,ul,ol{margin:0}
+h1,h2,h3,h4{line-height:1.36;font-weight:800;letter-spacing:-.052em;text-wrap:balance}
+h1{font-size:clamp(34px,4.5vw,52px);line-height:1.24}
+h2{font-size:clamp(27px,3.4vw,38px)}
+h3{font-size:clamp(21px,2.3vw,26px)}
+h4{font-size:19px}
+p{max-width:48em;text-wrap:pretty}
+button,a,select,input,summary{font:inherit;letter-spacing:inherit;color:inherit;touch-action:manipulation}
+button,a,select,summary,input[type=range]{cursor:pointer}
+button{border:0;background:transparent;padding:0}
+button,a,select{transition:color .14s,background-color .14s}
+button svg,a svg{flex:none}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+:focus-visible{outline:3px solid #ef9c23;outline-offset:3px}
+[hidden]{display:none!important}
+strong,b{font-weight:750}
+header,.brand,nav,footer,.groups,.tool,.transport,.select-row,.track-head,.player-label,.audio-top,.legend,.level,.formula,.key{display:flex;align-items:center}
+header,footer,.player-label,.audio-top,.track-head,.select-row{justify-content:space-between}
+header{height:72px;border-bottom:1px solid var(--line);font-size:15px}
+.brand{font-weight:800;gap:10px;letter-spacing:-.04em}
+.brand svg{color:var(--blue);width:36px}
+nav{gap:26px;color:var(--sub);font-size:14px;font-weight:650}
+nav a,footer a{color:inherit;text-decoration:none}
+nav a:hover,footer a:hover{color:var(--blue);text-decoration:underline}
+.intro{padding:54px 0 27px}
+.intro p{margin-top:16px;font-size:18px;max-width:45em;color:var(--sub)}
+.intro strong{color:var(--ink)}
+.theatre{padding:20px 22px;border-radius:20px;background:var(--panel);color:white;--a:#96b8ff;--m:#ffb580;--schwa:#71e4c5;--clean:#e0e6f8}
+.theatre button,.theatre select{font-size:14px;font-weight:650;border-radius:9px}
+.theatre button:hover,.theatre select:hover{background-color:#405173}
+.select-row{gap:14px;flex-wrap:wrap}
+.groups{gap:6px}
+.groups>span{font-size:14px;color:#bdcbe5;margin-right:6px}
+.groups button{color:#c9d6ee;min-height:36px;padding:3px 14px;border:1px solid #4a5b7b}
+.groups button[aria-pressed=true]{background:#f4f7ff;color:var(--panel);border-color:transparent}
+.tool{gap:8px;flex-wrap:wrap}
+.tool select,.tool button{background:#2a3a59;color:#fff;border:1px solid transparent;padding:4px 11px;height:36px;line-height:1.5}
+.tool button{display:flex;align-items:center;gap:6px}
+.films{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px;margin:16px 0 14px}
+.film{min-width:0}
+.shot{display:block;width:100%;aspect-ratio:1/1;position:relative;overflow:hidden;border-radius:10px;background:#27354b}
+.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.close .shot{aspect-ratio:1.88}
+.close .shot video{height:auto;transform:translate(calc(50% - var(--x)),calc(26.6% - var(--y))) scale(2.15);transform-origin:var(--x) var(--y)}
+.player-label{font-weight:700;line-height:1.5;font-size:16px;margin-bottom:8px;gap:5px}
+.key{gap:7px}
+.key:before{display:inline-block;content:"";width:9px;height:9px;border-radius:50%;flex:none;background:var(--tone)}
+.chip{color:var(--tone);font-weight:600}
+.transport{gap:15px}
+.theatre .primary,.theatre .primary:hover{background:#f0f4ff;color:#1a2b50;display:flex;gap:7px;align-items:center;justify-content:center;min-width:107px;height:40px;font-size:15px}
+.theatre .primary:hover{background:#d3e0ff}
+.transport input{min-width:32px;flex:1 1 120px;margin:0;height:24px;accent-color:#bdd1ff}
+#clock{font-size:14px;white-space:nowrap;color:#d5def4}
+.sound-pick{display:flex;gap:8px;align-items:center;flex:none}
+.sound-pick select{color:#fff;background:#2a3a59;border:0;padding:6px}
+#movie-note{font-size:14px;color:#d5def4;line-height:1.65;margin-top:14px;max-width:none}
+#media-error{color:#ffdda5;font-size:14px;margin-top:10px}
+.chart-wrap{margin:24px 0 0}
+.track-head{font-size:15px;flex-wrap:wrap;gap:4px 16px}
+.track-head span{font-size:14px;color:var(--sub)}
+#trace{display:block;width:100%;height:168px;touch-action:pan-y;cursor:crosshair}
+.reading{display:flex;align-items:baseline;gap:15px;padding:16px 20px;border-radius:12px;background:#eef2ff;color:#24376e;font-size:16px}
+.reading>strong{flex:none;color:var(--blue)}
+.reading p{margin:0}
+section.chapter{padding:66px 0 0;margin-top:58px;border-top:1px solid var(--line)}
+.lead{margin:14px 0 27px;color:var(--sub)}
+.plan{display:grid;grid-template-columns:1fr 42px 1.12fr 42px 1.15fr;align-items:center;gap:7px 0;background:var(--mist);border-radius:14px;margin:0 0 34px;padding:20px 24px;font-size:15px;line-height:1.55}
+.plan div{padding:8px 12px}
+.plan b,.plan span{display:block}
+.plan b{color:var(--blue);font-size:16px;margin-bottom:4px}
+.plan .input{grid-column:1;grid-row:1/3;background:white;text-align:center;padding:15px 10px;border:1px solid var(--line);border-radius:10px}
+.plan .input b{color:var(--ink);font-size:19px}
+.plan svg{grid-column:2;grid-row:1/3;width:100%;height:100%}
+.plan i{font-style:normal;font-size:23px;color:#7789b0;text-align:center}
+.plan .criterion{border-left:2px solid #c7d4f1}
+.plan .criterion b{color:var(--ink)}
+.step{display:grid;grid-template-columns:38px minmax(0,1fr);gap:15px;padding:0 0 42px;position:relative}
+.step:last-child{padding-bottom:0}
+.step:not(:last-child):before{content:"";position:absolute;top:46px;bottom:10px;left:18px;border-left:2px dotted #c8d2ea}
+.num{display:grid;place-items:center;border-radius:50%;font-size:17px;color:#3048b0;font-weight:750;background:#eaf0ff;width:38px;height:38px}
+.step h3{margin:2px 0 10px}
+.step p+p,.analysis p+p{margin-top:12px}
+.listen{margin-top:22px;background:var(--mist);border-radius:16px;padding:20px 24px}
+.audio-top{gap:14px;flex-wrap:wrap;padding-bottom:14px}
+.audio-top h4{font-size:17px}
+.toggle{display:flex;gap:4px;padding:3px;border-radius:12px;background:#e1e7f6}
+.toggle button{font-size:14px;line-height:1.4;font-weight:700;min-height:35px;padding:4px 13px;border-radius:9px;color:#48597c}
+.toggle button[aria-pressed=true]{background:var(--paper);color:#233cae;box-shadow:0 1px 3px #16244024}
+.toggle button:hover{color:var(--blue)}
+.sound-row{display:grid;grid-template-columns:36px 136px 1fr 55px;align-items:center;text-align:left;gap:15px;width:100%;border-top:1px solid #dce3ef;min-height:75px;line-height:1.5}
+.sound-row b,.sound-row small{display:block}
+.sound-row b{font-size:16px}
+.sound-row small{font-size:13px;color:var(--sub)}
+.play-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;color:var(--tone);background:white;border:1px solid #d7dfef}
+.sound-row:hover .play-icon,.sound-row[aria-pressed=true] .play-icon{background:var(--tone);color:white;border-color:transparent}
+.wave{display:block;width:100%;height:48px}
+.sound-time{font-size:13px;color:var(--sub);text-align:right}
+.mini{color:var(--sub);font-size:14px;line-height:1.7}
+.listen p{border-top:1px solid #dce3ef;padding-top:14px}
+.logic{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:22px 0}
+.logic>div{padding:0 0 0 16px;border-left:3px solid var(--blue)}
+.logic>div+div{border-color:var(--schwa)}
+.logic p{font-size:16px;margin-top:6px;color:var(--sub)}
+details{border-radius:12px;background:var(--mist);font-size:16px;line-height:1.75}
+summary{font-weight:700;padding:13px 18px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";color:var(--blue);font-size:20px;line-height:1}
+details[open]>summary:after{content:"−"}
+.detail{padding:0 18px 20px}
+.detail p{margin-top:10px;max-width:none}
+.formula{flex-wrap:wrap;gap:5px 12px;background:white;border-radius:10px;padding:14px 16px;font-weight:700;color:#344875}
+.formula b{color:var(--blue)}
+.formula span:last-child{color:var(--schwa)}
+.example{padding:20px 23px;border:1px solid var(--line);border-radius:14px;margin:19px 0}
+.example h4{font-size:17px}
+.level{gap:14px;padding-top:11px;font-size:15px}
+.level span{width:100px}
+.level b{min-width:48px;text-align:right}
+.rail{display:block;flex:1;background:#e8edf7;border-radius:3px;height:12px;overflow:hidden}
+.rail i{display:block;height:100%;border-radius:3px;background:var(--tone)}
+.example p{margin-top:14px}
+.grid6{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:22px;margin:24px 0}
+.grid6 div{border-top:3px solid var(--ink);padding-top:11px}
+.grid6 div:nth-child(2){border-color:var(--a)}
+.grid6 div:last-child{border-color:var(--m)}
+.grid6 p{margin:5px 0 8px;font-size:15px;color:var(--sub)}
+.linkbtn{font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:4px;font-size:15px}
+.linkbtn:hover{color:var(--ink)}
+.measure{margin:20px 0;background:var(--mist);border-radius:14px;display:grid;grid-template-columns:minmax(210px,32%) 1fr;gap:25px;padding:22px 24px;align-items:center}
+.measure svg{width:100%;max-width:265px;display:block;margin:auto}
+.measure p{font-size:16px}
+.analysis h3{margin:34px 0 10px}
+.result-box{margin:20px 0 18px}
+.legend{gap:10px 20px;flex-wrap:wrap;margin-bottom:14px;font-size:14px;color:var(--sub);font-weight:650}
+.legend .key:before{border-radius:2px;width:13px;height:10px}
+.axis,.pair,.bar-line{display:grid;grid-template-columns:82px minmax(0,1fr) 125px;align-items:center;gap:16px}
+.axis{color:var(--sub);font-size:13px}
+.ticks{display:flex;justify-content:space-between}
+.pair,.bar-line{padding:16px 0;border-top:1px solid var(--line)}
+.bar-line:last-child,.pair:last-child{border-bottom:1px solid var(--line)}
+.pair b,.bar-line b{font-size:16px}
+.signed{position:relative;height:63px;background:linear-gradient(90deg,transparent calc(50% - .6px),#96a5bf calc(50% - .6px),#96a5bf calc(50% + .6px),transparent calc(50% + .6px))}
+.signbar{height:16px;position:absolute;background:var(--tone);border-radius:2px;top:7px}
+.signbar+.signbar{top:39px}
+.signbar em{position:absolute;left:calc(100% + 7px);white-space:nowrap;font-style:normal;font-size:14px;top:50%;transform:translateY(-50%);font-weight:700;line-height:1;color:var(--tone)}
+.signbar.negative em{left:auto;right:calc(100% + 7px)}
+.verdict{font-size:15px;font-weight:700}
+.bars{display:grid;gap:7px}
+.bar{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--tone);font-weight:700;line-height:1.2}
+.bar .rail{height:13px}
+.bar span{width:54px;text-align:right}
+.bar-line{grid-template-columns:82px minmax(0,1fr)}
+.bar label{width:32px}
+.tip{padding:16px 20px;border-left:4px solid var(--blue);background:#eff3ff;margin:20px 0}
+.tip p{font-size:16px}
+.takeaway{background:var(--panel);color:#fff;padding:30px 32px;border-radius:18px;margin:32px 0 18px}
+.takeaway h3{margin:0 0 12px;font-size:25px}
+.takeaway p{color:#e1e9ff}
+.takeaway strong{color:#fff}
+.scroller{max-width:100%;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;letter-spacing:-.01em}
+caption{font-weight:700;text-align:left;font-size:16px;padding:18px 0 8px}
+th,td{border-bottom:1px solid #dce3f1;padding:6px 10px;text-align:right}
+th{font-weight:700;color:#394c71}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:nth-child(2),td:nth-child(2){text-align:left}
+tbody tr.group{border-top:2px solid #b8c6dc}
+footer{margin:44px auto 0;padding:24px 0 36px;border-top:1px solid var(--line);font-size:14px;color:var(--sub);gap:15px}
+footer a{white-space:nowrap}
+@media(max-width:760px){
+ body{font-size:16px}
+ main,header,footer{width:calc(100% - 40px)}
+ header{height:60px}
+ nav{gap:15px;font-size:13px}
+ .intro{padding:34px 0 24px}
+ .intro p{font-size:16px}
+ .theatre{padding:16px}
+ .films{gap:8px}
+ .player-label{font-size:14px;flex-wrap:wrap}
+ .reading{display:block;padding:14px 16px}
+ .reading p{margin-top:4px}
+ .step{grid-template-columns:30px minmax(0,1fr);gap:11px;padding-bottom:34px}
+ .num{width:30px;height:30px;font-size:15px}
+ .step:not(:last-child):before{left:14px;top:36px}
+ .step h3{margin-top:1px}
+ .plan{grid-template-columns:1fr 28px 1.12fr 1.12fr;padding:16px;font-size:14px}
+ .plan i{display:none}
+ .listen{padding:16px}
+ .sound-row{gap:10px;grid-template-columns:35px 120px 1fr 48px}
+ section.chapter{padding-top:44px;margin-top:40px}
+ .measure{grid-template-columns:1fr;gap:12px}
+ .grid6{gap:15px}
+ .axis,.pair{grid-template-columns:58px minmax(0,1fr) 95px;gap:10px}
+ .bar-line{grid-template-columns:58px minmax(0,1fr);gap:10px}
+ .takeaway{padding:22px}
+}
+@media(max-width:560px){
+ main,header,footer{width:calc(100% - 32px)}
+ .brand{gap:6px;font-size:14px}
+ .brand svg{width:27px}
+ nav{gap:12px}
+ nav a:first-child{display:none}
+ .intro{padding:28px 0 20px}
+ h1{font-size:clamp(22px,6.85vw,34px)}
+ .theatre{padding:13px 12px;border-radius:15px}
+ .theatre button,.theatre select{font-size:13px}
+ .tool,.groups{width:100%}
+ .tool select,.groups button{flex:auto}
+ .tool select{max-width:calc(100% - 99px);padding:3px 5px}
+ .groups button{padding:2px 9px;min-height:34px}
+ .select-row{gap:8px}
+ .films{gap:5px;margin:12px 0}
+ .player-label{display:block;font-size:13px;margin-bottom:4px}
+ .player-label .chip{display:block;font-size:12px;margin-left:12px}
+ .key{gap:5px}
+ .key:before{width:7px;height:7px}
+ .shot,.theatre .shot{border-radius:6px}
+ .close .shot{aspect-ratio:1.25}
+ .close .shot video{transform:translate(calc(50% - var(--x)),calc(40% - var(--y))) scale(2.2)}
+ .transport{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:7px 10px}
+ .theatre .primary,.theatre .primary:hover{min-width:37px;height:36px}
+ .primary span{display:none}
+ .sound-pick{grid-column:1/-1;justify-content:end;font-size:13px}
+ .sound-pick:before{content:"들을 소리";color:#c7d6ef}
+ #clock{font-size:12px}
+ .transport input{width:100%}
+ #movie-note{margin-top:9px;font-size:13px}
+ .track-head span{font-size:13px}
+ .step{display:block}
+ .num{float:left;margin-right:10px;width:28px;height:28px}
+ .step:not(:last-child):before{display:none}
+ .step h3{font-size:20px;margin-bottom:13px}
+ .plan{grid-template-columns:1fr 1fr;gap:0 12px}
+ .plan .input{grid-column:1/-1;grid-row:auto;margin-bottom:10px;padding:10px}
+ .plan .input b{font-size:16px;margin:0}
+ .plan svg{display:none}
+ .plan div{padding:7px 0}
+ .plan .criterion{border-left:0;border-top:2px solid #c7d4f1;grid-row:3}
+ .plan b{font-size:15px}
+ .logic,.grid6{grid-template-columns:1fr;gap:18px}
+ .logic>div{padding-left:12px}
+ .listen,.example,.measure{padding:15px}
+ .audio-top{gap:8px}
+ .toggle{width:100%}
+ .toggle button{flex:1;padding:4px}
+ .sound-row{grid-template-columns:32px 105px minmax(0,1fr);gap:9px;min-height:69px}
+ .sound-time{display:none}
+ .sound-row b{font-size:15px}
+ .sound-row small{font-size:12px}
+ .play-icon{width:31px;height:31px}
+ .formula{display:block;font-size:15px}
+ .formula span{display:block}
+ .level{gap:9px;font-size:14px}
+ .level span{width:83px}
+ .axis,.pair{grid-template-columns:1fr;gap:0}
+ .axis>.ticks{display:none}
+ .axis>span:last-child{display:none}
+ .signbar em{font-size:13px}
+ .pair{grid-template-columns:1fr auto;gap:4px}
+ .signed{grid-column:1/-1;grid-row:2}
+ .verdict{font-size:14px}
+ .bar-line{gap:8px;grid-template-columns:1fr}
+ .legend{font-size:13px;gap:6px 12px}
+ .takeaway{padding:20px}
+ .takeaway h3{font-size:22px}
+ .detail{padding:0 13px 16px}
+ summary{padding:13px}
+ footer{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+ html{font-size:12px}body{font-size:11pt}main,header,footer{width:100%}nav,.tool,.transport,.linkbtn,.toggle,.play-icon{display:none}
+ .theatre,.takeaway,.rail,.signbar,.key{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .theatre,.example,.measure,.grid6,.pair,.bar-line,.takeaway,table,.listen{break-inside:avoid}
+ section.chapter{padding-top:20px;margin-top:20px}.step{display:block}.num{float:left;margin-right:12px}.step:before{display:none}
+ .sound-row{grid-template-columns:150px 1fr 65px}h1{font-size:28pt}h2{font-size:22pt}h3{break-after:avoid}
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 30" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" aria-hidden="true"><path d="M3 13v4m5.6-9v14m5.6-18v22m5.6-15v8m5.6-16v24M31 9v12m5.6-8v4"/></svg>
+    음성 보호 실험 노트
+  </div>
+  <nav aria-label="목차"><a href="#compare">영상 비교</a><a href="#method">실험 과정</a><a href="#results">결과 해석</a></nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>말소리를 살리면서<br>입 모양만 고정할 수 있을까?</h1>
+    <p>얼굴 사진 한 장과 음성을 넣으면 <strong>Hallo</strong>라는 AI가 사진 속 사람이 말하는 영상을 만듭니다. 음성에 작은 잡음을 더해 보니 입은 덜 움직였습니다. 다만 원하는 모양으로 계속 고정되지는 않았습니다.</p>
+  </div>
+  <section id="compare" aria-label="같은 사진과 다른 음성으로 생성한 영상 비교">
+    <div class="theatre">
+      <div class="select-row">
+        <div class="groups" id="clips" role="group" aria-label="클립 선택"><span>클립</span>
+          <button aria-pressed="true">0072</button><button aria-pressed="false">0031</button><button aria-pressed="false">0063</button>
+        </div>
+        <div class="tool">
+          <select id="mode" aria-label="비교할 음성 조건">
+            <option value="attack">원음과 /아/·/ㅁ/ 공격</option>
+            <option value="neutral">원음과 /ə/ 공격</option>
+            <option value="target">합성 목표음만 입력</option>
+          </select>
+            <button id="crop">얼굴 전체</button>
+        </div>
+      </div>
+      <div id="films" class="films close"></div>
+      <div class="transport">
+        <button id="play" class="primary" aria-label="함께 재생"></button>
+        <input id="seek" type="range" min="0" max="124" step="1" value="35" aria-label="영상의 시점 선택">
+        <span id="clock">1.40 / 5초</span>
+        <label class="sound-pick">
+          <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9H4ZM17 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+          <select id="audio-select" aria-label="영상 재생 중 들을 소리"></select>
+        </label>
+      </div>
+      <p id="movie-note" aria-live="polite"></p>
+      <p id="media-error" role="status" hidden></p>
+    </div>
+    <figure class="chart-wrap">
+      <figcaption class="track-head"><b>5초 동안 입이 얼마나 벌어졌을까?</b><span>선이 높을수록 입이 더 벌어집니다. 그래프를 눌러 그 순간을 보세요.</span></figcaption>
+      <svg id="trace" role="img" aria-label="초 단위 입 벌림 비교 그래프"></svg>
+    </figure>
+    <div class="reading"><strong id="obs-title"></strong><p id="observation" aria-live="polite"></p></div>
+    <noscript>영상과 측정값을 보려면 이 파일을 자바스크립트가 켜진 브라우저에서 열어 주세요.</noscript>
+  </section>
+
+  <section class="chapter" id="method">
+    <h2>실제로 무엇을 바꿨을까?</h2>
+    <p class="lead">누군가 내 목소리를 가져가 가짜 인터뷰 영상을 만든다고 가정해 보세요. 내가 음성을 공개하기 전에 작은 잡음을 더해서, 듣는 사람은 원래 말을 알아듣지만 AI가 만든 입은 말을 따라가지 못하게 하는 게 목표입니다. 이 실험에서는 이렇게 잡음을 더하는 과정을 ‘공격’이라고 부릅니다.</p>
+    <figure class="plan" aria-label="같은 공격음에 대해 사람과 영상 생성기에서 각각 기대한 결과">
+      <div class="input"><b>하나의 공격음</b><span>원래 말 + 계산한 잡음</span></div>
+      <svg viewBox="0 0 42 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80H9Q17 80 17 72V48Q17 40 25 40H40M9 80Q17 80 17 88V112Q17 120 25 120H40M34 35L40 40L34 45M34 115L40 120L34 125" stroke="#7789b0" stroke-width="1.6" fill="none"/></svg>
+      <div><b>사람이 들으면</b><span>원래 말이 들릴까?</span></div>
+      <i aria-hidden="true">→</i><div class="criterion"><b>음성에서 확인</b><span>말소리 명료도 추정치와 잡음 크기</span></div>
+      <div><b>Hallo에 사진과 넣으면</b><span>입이 한 모양으로 멈출까?</span></div>
+      <i aria-hidden="true">→</i><div class="criterion"><b>영상에서 확인</b><span>평균 입 벌림과 프레임 사이의 변화</span></div>
+    </figure>
+    <div class="step">
+      <span class="num">1</span>
+      <div>
+        <h3>원래 말과 목표로 삼을 소리를 준비했습니다</h3>
+        <p>TH1KH 데이터에서 클립 3개를 골라 각각 첫 5초의 음성과 첫 화면의 얼굴 사진을 가져왔습니다. /아/를 길게 내면 입이 벌어지고, /ㅁ/으로 콧소리를 내면 입술이 붙습니다. 이 차이를 이용해 5초짜리 목표음을 합성했습니다.</p>
+        <div class="listen">
+          <div class="audio-top">
+            <h4>0072의 세 소리를 차례로 들어보세요</h4>
+            <div class="toggle" id="targets" role="group" aria-label="듣기 예시의 목표 발음">
+              <button data-phone="a" aria-pressed="true">/아/</button>
+              <button data-phone="m" aria-pressed="false">/ㅁ/</button>
+              <button data-phone="schwa" aria-pressed="false">/ə/</button>
+            </div>
+          </div>
+          <div id="sounds"></div>
+          <audio id="sample" preload="none"></audio>
+          <p class="mini" id="sound-hint"></p>
+        </div>
+        <p style="margin-top:16px"><strong>세 번째 소리</strong>가 실제 실험에 쓴 공격음입니다. 첫 번째 소리인 원음에 작은 잡음만 더했습니다. 두 번째 소리인 목표음은 그 잡음을 계산할 때 기준으로 썼습니다.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="num">2</span>
+      <div>
+        <h3>AI가 소리를 읽는 방식을 이용해 잡음을 조정했습니다</h3>
+        <p>Hallo 안에는 음성을 숫자 묶음으로 바꾸는 <strong>wav2vec 2.0</strong>이 있습니다. 이 숫자 묶음을 ‘음성 특징’이라고 합니다. /아/를 목표로 정하면, 공격음의 특징이 매 순간 길게 낸 /아/의 특징과 비슷해지도록 잡음을 조정했습니다.</p>
+        <p>이번에 쓴 <strong>PGD</strong>는 작은 무작위 잡음에서 출발해 정해 둔 크기 안에서 잡음을 조금씩 바꾸는 방법입니다. 아래 두 점수에 가중치를 줘서 더한 값이 <strong>로스(Loss)</strong>입니다. 이 값이 작아지는 방향으로 잡음을 200번 조정했습니다.</p>
+        <div class="logic">
+          <div><h4>목표음과 얼마나 다른가?</h4><p>공격음의 특징이 같은 시점의 목표음 특징과 비슷해질수록 첫 번째 점수가 낮아집니다.</p></div>
+          <div><h4>잡음이 어디에 생겼는가?</h4><p>원음의 소리가 약한 시간이나 주파수 대역에 잡음이 많이 생기면 두 번째 점수가 커집니다.</p></div>
+        </div>
+        <div class="example">
+          <h4 id="score-title">0072에서 /아/를 목표로 삼았을 때</h4>
+          <div id="levels"></div>
+          <p class="mini" id="score-copy"></p>
+        </div>
+        <p><strong>여기까지는 사진도, 완성된 영상도 쓰지 않았습니다.</strong> 입이 얼마나 벌어졌는지, 얼마나 오래 멈췄는지는 잡음을 고칠 때 점수에 들어가지 않았습니다.</p>
+        <details style="margin-top:18px">
+          <summary>실제 로스와 PGD 설정 보기</summary>
+          <div class="detail">
+            <div class="formula"><b>전체 로스</b><span>= 목표 특징 로스</span><span>+ 5 × STFT 로스</span></div>
+            <p><b>목표 특징 로스</b>는 ‘1 − 코사인 유사도’의 평균입니다. 유사도가 0.9라면 이 값은 0.1입니다. 12개 층에서 각각 125개 시점의 768차원 특징을 비교해 1,500개 값을 같은 비중으로 평균했습니다.</p>
+            <p><b>STFT 로스</b>는 원음으로 만든 시간·주파수 마스크를 잡음에 적용하고, 적용 전후 두 잡음 파형의 차이를 제곱해 평균한 값입니다. 정규화된 파형에서 계산합니다. 가중치 5는 이 값에 곱하는 계수입니다.</p>
+            <p><b>Targeted PGD</b>는 무작위 잡음으로 시작해 로스가 줄어드는 쪽으로 200회 업데이트했습니다. 원래 파형 기준으로 한 번에 0.0002씩 바꾸고, 각 샘플의 변화량을 ±0.004 안으로 제한했습니다. 모델의 가중치는 고정했습니다.</p>
+            <p>MUTE에서 사용한 잡음 한도와 STFT 항을 가져왔습니다. 이번에는 목표 발음과의 유사도를 높이는 데 음성 인코더만 사용했고, 얼굴을 생성하는 부분에는 역전파하지 않았습니다.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="step">
+      <span class="num">3</span>
+      <div>
+        <h3>사진은 고정하고 음성을 바꿔서 영상을 만들었습니다</h3>
+        <p>한 사람에 대해 같은 사진과 같은 난수 설정으로 Hallo를 여섯 번 실행했습니다. 원음 영상도 Hallo가 새로 만든 영상이라서, 입력 음성에 따라 입이 어떻게 달라지는지 비교할 수 있습니다.</p>
+        <div class="grid6">
+          <div>
+            <h4>원음 1개</h4>
+            <p>평소처럼 말할 때 생성된 입이 얼마나 움직이는지 기준을 잡습니다.</p>
+            <button class="linkbtn" data-show="attack">원음과 공격음 비교</button>
+          </div>
+          <div>
+            <h4>공격음 3개</h4>
+            <p>/아/와 /ㅁ/으로 입 모양을 고를 수 있는지 봅니다. 중립 모음 /ə/로도 움직임이 줄어드는지 확인합니다.</p>
+            <button class="linkbtn" data-show="neutral">/ə/ 대조 영상 보기</button>
+          </div>
+          <div>
+            <h4>목표음 자체 2개</h4>
+            <p>합성 /아/와 /ㅁ/만 들려줬을 때 Hallo가 입을 다르게 만드는지 확인합니다.</p>
+            <button class="linkbtn" data-show="target">목표음만 넣은 영상 보기</button>
+          </div>
+        </div>
+        <p class="mini">3개 클립 × 6가지 조건으로 총 18개 영상을 만들었습니다. 모두 5초, 초당 25프레임이며 영상 생성 시드는 42로 고정했습니다.</p>
+      </div>
+    </div>
+    <div class="step">
+      <span class="num">4</span>
+      <div>
+        <h3>입이 얼마나 벌어졌고 얼마나 움직였는지 따로 쟀습니다</h3>
+        <div class="measure">
+          <svg viewBox="0 0 260 158" role="img" aria-label="눈 바깥쪽 끝 사이 거리와 위아래 입술 안쪽의 간격을 재는 방법을 보여 주는 그림">
+            <g stroke="#94a3bd" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M37 54Q73 20 105 54Q73 78 37 54ZM155 54Q187 20 223 54Q187 78 155 54Z" fill="white"/>
+              <path d="M73 43a10 10 0 1 0 .01 0M187 43a10 10 0 1 0 .01 0" fill="#94a3bd"/>
+              <path d="M81 117Q113 93 130 103Q147 93 179 117Q131 157 81 117Z" fill="white"/>
+              <path d="M81 117Q130 102 179 117Q130 142 81 117Z" fill="#dee5f3"/>
+              <path d="M37 54V21M223 54V21" stroke-dasharray="3 5"/>
+              <path d="M37 21H223M37 16V26M223 16V26" stroke="#344bcd"/>
+              <path d="M130 110V129M125 110H135M125 129H135" stroke="#b4401e" stroke-width="3"/>
+            </g>
+            <g fill="#344bcd"><circle cx="37" cy="54" r="4"/><circle cx="223" cy="54" r="4"/></g>
+            <g font-size="13" font-weight="700"><text x="130" y="14" text-anchor="middle" fill="#344bcd">양눈 바깥쪽 거리</text><text x="187" y="122" fill="#b4401e">입술 틈</text></g>
+          </svg>
+          <div>
+            <p><b>입 벌림</b>은 위아래 입술 안쪽의 틈을 양쪽 눈의 바깥 끝 사이 거리로 나눈 값입니다. 얼굴 크기가 달라도 비교할 수 있습니다. 예를 들어 눈 사이 거리가 100픽셀이고 입술 틈이 15픽셀이면 0.15입니다.</p>
+            <p><b>입 움직임</b>은 연속된 두 프레임 사이에서 입 벌림이 변한 크기를 124번 구해 평균한 값입니다. 이 값이 0에 가까울수록 움직임이 작습니다.</p>
+          </div>
+        </div>
+        <p>입을 크게 벌린 채 가만히 있으면 <b>벌림은 크고 움직임은 작습니다.</b> 반대로 조금씩 계속 오므렸다 펴면 평균 벌림은 작아도 움직임이 남습니다. 그래서 어느 한 수치만 보고 고정됐다고 판단하기 어렵습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter analysis" id="results">
+    <h2>입은 덜 움직였습니다.<br>모양은 원하는 대로 바뀌었을까요?</h2>
+    <p class="lead">처음 본 0072에서는 의도한 방향으로 달라졌습니다. 다른 두 클립을 보면 왜 이 한 사례만으로 결론을 내릴 수 없는지 알 수 있습니다.</p>
+    <h3>/아/를 목표로 하면 /ㅁ/보다 더 벌어졌을까?</h3>
+    <p>5초 동안의 <b>/아/ 평균 입 벌림에서 /ㅁ/ 평균 입 벌림을 뺐습니다.</b> 0보다 크면 예상대로 /아/ 쪽이 더 벌어졌고, 음수면 /ㅁ/ 쪽이 더 벌어졌습니다.</p>
+    <figure class="result-box">
+      <figcaption class="legend"><span class="key" style="--tone:var(--clean)">합성 목표음 자체</span><span class="key" style="--tone:var(--a)">원래 말에 잡음을 더한 공격음</span></figcaption>
+      <div class="axis"><span>클립</span><div class="ticks"><span>/ㅁ/이 더 큼</span><b>0</b><span>/아/가 더 큼</span></div><span>공격음 결과</span></div>
+      <div id="diff-chart"></div>
+    </figure>
+    <p>합성 목표음만 넣으면 세 얼굴 모두 /아/에서 입이 더 벌어졌습니다. 공격음을 넣으면 0072에서 그 차이가 상당 부분 남았지만, 0031에서는 차이가 작아졌고 0063에서는 순서가 뒤집혔습니다.</p>
+    <h3>목표와 상관없이 입이 덜 움직였을까?</h3>
+    <p>같은 사진으로 만든 원음 영상에 비해 입 움직임이 몇 퍼센트 줄었는지 계산했습니다. 예를 들어 70% 감소했다면 원래 움직임의 30%가 남은 셈입니다.</p>
+    <figure class="result-box">
+      <figcaption class="mini">원음 대비 입 움직임 감소율 · 막대 전체 길이는 100%입니다.</figcaption>
+      <div id="motion-chart"></div>
+    </figure>
+    <p>세 클립 모두 중립 모음 <b>/ə/</b>에서 움직임이 가장 많이 줄었습니다. 이 조건은 /아/나 /ㅁ/을 지정하지 않아도 움직임이 작아질 수 있다는 점을 보여줍니다.</p>
+    <div class="tip"><p id="worked"></p></div>
+    <h3>음성 특징은 비슷해졌는데, 왜 결과가 달라졌을까?</h3>
+    <p>Hallo는 영상 생성 전에 음성에서 사람 목소리를 분리합니다. 이 과정을 지나면서 목표음과의 유사도가 달라질 수 있습니다. 0031의 /아/는 분리 전 <b>0.981</b>에서 분리 후 <b>0.722</b>로 떨어졌습니다.</p>
+    <p>그런데 0063의 /아/는 분리 후에도 유사도가 <b>0.931</b>이었고, 입은 오히려 /ㅁ/보다 작게 벌어졌습니다. 목소리 분리만으로는 모든 결과를 설명하기 어렵습니다. 음성 특징을 비슷하게 만드는 일이 실제 입 모양에 어떻게 이어지는지는 더 확인해야 합니다.</p>
+    <p class="mini">여기서 유사도는 분리 전후를 따로 점검한 5~12층 평균입니다. 잡음을 조정할 때 쓴 1~12층 전체 평균과 구분해 읽어 주세요. 0.931은 입 모양이 93.1% 일치한다는 뜻이 아닙니다.</p>
+    <h3>사람에게는 똑같이 들렸을까?</h3>
+    <p>공격음 9개에서 말을 얼마나 알아듣기 쉬운지 추정하는 지표(STOI)는 <b>0.871~0.970</b>이었습니다. 원음과 잡음의 세기를 비교한 신호 대 잡음비(SNR)는 <b>19.2~20.2&nbsp;dB</b>였습니다. 사람이 직접 듣고 받아쓰거나 잡음을 구별하는 실험은 하지 않았습니다.</p>
+    <div class="takeaway">
+      <h3>이번 실험에서 확인한 범위</h3>
+      <p><strong>입의 움직임을 줄이는 효과는 관찰했습니다.</strong> 다만 /아/처럼 벌린 채 또는 /ㅁ/처럼 다문 채로 원하는 모양을 계속 유지할 수 있다는 근거는 부족했습니다.</p>
+      <p>이번에는 합성 목표음, 클립 3개, 생성기 한 종류, 영상 시드 하나만 시험했습니다. 평균 벌림과 움직임만으로는 목표 모양을 유지한 시간을 알 수 없습니다. 다음에는 실제 발음 녹음으로 바꿔 더 많은 클립에서 목표 범위에 머문 시간과 말소리 명료도를 함께 확인해야 합니다.</p>
+    </div>
+    <details>
+      <summary>영상 18개와 공격음 9개의 측정값 확인하기</summary>
+      <div class="detail">
+        <p class="mini">MediaPipe로 각 영상의 125프레임에서 입술을 추적했습니다. 변화량과 감소율은 반올림 전 수치로 계산했습니다. 좁은 화면에서는 표를 좌우로 움직일 수 있습니다.</p>
+        <div class="scroller" tabindex="0" role="region" aria-label="영상 측정값 표">
+          <table><caption>영상별 입 벌림과 움직임</caption><thead><tr><th>클립</th><th>입력</th><th>평균 벌림</th><th>움직임</th><th>움직임 감소율</th></tr></thead><tbody id="all-motion"></tbody></table>
+        </div>
+        <div class="scroller" tabindex="0" role="region" aria-label="음성 측정값 표">
+          <table><caption>공격음과 목표음의 유사도 및 음질</caption><thead><tr><th>클립</th><th>목표</th><th>분리 전</th><th>분리 후</th><th>STOI</th><th>SNR (dB)</th></tr></thead><tbody id="all-audio"></tbody></table>
+        </div>
+        <p class="mini">분리 전후 값은 5~12층의 프레임별 코사인 유사도 평균입니다. STOI와 SNR은 공격음과 원음을 비교한 값입니다. 기존 MUTE 방식과의 직접 비교, 다른 생성기로의 전이, SyncNet과 PESQ는 이번 시험에 포함하지 않았습니다.</p>
+      </div>
+    </details>
+  </section>
+</main>
+<footer><span>TH1KH 개발용 클립을 사용한 예비 실험입니다. 얼굴과 음성이 포함된 연구용 자료입니다.</span><a href="#top">처음으로 ↑</a></footer>
+<script>
+"use strict";
+const data = /*PILOT_DATA*/null;
+const $ = id => document.getElementById(id);
+const conditions = {attack:["clean","art_a","art_m"],neutral:["clean","art_schwa"],target:["rawtarget_a","rawtarget_m"]};
+const phoneNames = {a:"/아/",m:"/ㅁ/",schwa:"/ə/"};
+const labels = {clean:"원음",art_a:"/아/ 공격",art_m:"/ㅁ/ 공격",art_schwa:"/ə/ 공격",rawtarget_a:"합성 /아/",rawtarget_m:"합성 /ㅁ/"};
+const result = (c,k) => data.results[c+"_"+k];
+const color = k => "var(--"+k.split("_").pop()+")";
+const fmt = x => x.toFixed(3);
+const reduction = (c,k) => (100*(1-result(c,k).motion/result(c,"clean").motion)).toFixed(1)+"%";
+const icon = pause => '<svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="'+(pause?'M4 3h4v14H4zm8 0h4v14h-4z':'M5 2v16l13-8z')+'"/></svg>';
+const pressed = (id,chosen) => $(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===chosen));
+let clip=data.clips[0], frame=data.frame, movies=[], playing=false, initial=true, generation=0;
+const sample=$("sample");
+let soundKey="", soundFrame, movieFrame;
+const selected = () => conditions[$("mode").value];
+const coords = {"0072":["55%","64%"],"0031":["50%","64%"],"0063":["59%","63%"]};
+const observations = {
+  attack:{
+    "0072":"원음 영상의 입은 말에 맞춰 벌어졌다 닫힙니다. /아/와 /ㅁ/ 공격에서는 움직임이 줄었고, 평균적으로 /아/ 쪽이 더 벌어졌습니다. /ㅁ/에서도 틈은 남았습니다.",
+    "0031":"두 공격 영상에서도 선이 크게 오르내립니다. /아/와 /ㅁ/의 평균 벌림 차이는 약 0.005로 작았습니다.",
+    "0063":"두 공격 모두 움직임은 줄었지만, /아/ 쪽이 /ㅁ/보다 평균적으로 덜 벌어졌습니다. 예상과 반대입니다."
+  },
+  neutral:Object.fromEntries(data.clips.map(c=>[c,"중립 모음 /ə/를 목표로 잡음을 만들었더니 입 움직임이 원음보다 "+reduction(c,"art_schwa")+" 줄었습니다. /ə/는 입을 활짝 벌리거나 꼭 다무는 목표와 비교하기 위한 소리입니다."])),
+  target:Object.fromEntries(data.clips.map(c=>[c,"합성 /아/와 /ㅁ/ 자체를 넣은 영상입니다. 평균 입 벌림은 각각 "+fmt(result(c,"rawtarget_a").mean)+"과 "+fmt(result(c,"rawtarget_m").mean)+"입니다. 이 사진에서 Hallo가 두 목표음에 다르게 반응하는지 확인했습니다."]))
+};
+function playLabel(){
+  const s=playing?"일시 정지":initial||frame===124?"처음부터":"이어서";
+  $("play").innerHTML=icon(playing)+"<span>"+s+"</span>";
+  $("play").setAttribute("aria-label",playing?s:s+" 함께 재생");
+}
+function muteOthers(){
+  movies.forEach((v,i)=>v.muted=String(i)!==$("audio-select").value);
+}
+function pauseMovies(){
+  generation++;
+  playing=false;
+  cancelAnimationFrame(movieFrame);
+  movies.forEach(v=>v.pause());
+  playLabel();
+}
+function updateCursor(n){
+  frame=Math.max(0,Math.min(124,n));
+  $("seek").value=frame;
+  const secs=frame===124&&movies[0]?.ended?"5.00":(frame/data.fps).toFixed(2);
+  $("clock").textContent=secs+" / 5초";
+  $("seek").setAttribute("aria-valuetext",secs+"초");
+  const cursor=$("cursor");
+  if(!cursor)return;
+  const x=35+($("trace").clientWidth-51)*frame/125;
+  cursor.setAttribute("transform","translate("+x.toFixed(1)+" 0)");
+  selected().forEach((k,i)=>{
+    const gap=result(clip,k).g[frame];
+    $("g"+i).textContent=fmt(gap);
+    $("dot"+i).setAttribute("cy",cy(gap));
+  });
+}
+function tick(){
+  if(!playing)return;
+  const master=movies[0],t=master.currentTime;
+  const now=Math.min(124,Math.floor(t*data.fps+.0001));
+  if(now!==frame)updateCursor(now);
+  for(const v of movies.slice(1)){
+    if(!v.seeking && !v.ended && Math.abs(v.currentTime-t)>.065)v.currentTime=t;
+  }
+  if(master.ended){pauseMovies();updateCursor(124);return}
+  movieFrame=requestAnimationFrame(tick);
+}
+function movieError(){
+  $("media-error").hidden=false;
+  $("media-error").textContent="브라우저에서 동영상을 재생하지 못했습니다. 파일을 Edge 또는 Chrome에서 직접 열어 주세요. 아래 그래프와 표에서도 결과를 확인할 수 있습니다.";
+}
+async function toggleMovie(){
+  if(playing){pauseMovies();return}
+  stopSound();
+  $("media-error").hidden=true;
+  const pos=initial||frame===124?0:frame;
+  initial=false;
+  const turn=++generation;
+  playing=true;
+  playLabel();
+  updateCursor(pos);
+  muteOthers();
+  try{
+    await Promise.all(movies.map(v=>{
+      v.currentTime=pos/data.fps;
+      return v.play();
+    }));
+    if(turn===generation)tick();
+  }catch(error){
+    if(turn===generation){pauseMovies();movieError()}
+  }
+}
+function seekTo(n){
+  pauseMovies();
+  initial=false;
+  updateCursor(n);
+  movies.forEach(v=>v.currentTime=frame/data.fps);
+  playLabel();
+}
+function showMovies(){
+  pauseMovies();
+  stopSound();
+  initial=true;
+  $("media-error").hidden=true;
+  $("films").replaceChildren();
+  $("audio-select").replaceChildren();
+  const [x,y]=coords[clip];
+  $("films").style.setProperty("--n",selected().length);
+  movies=selected().map((k,i)=>{
+    const key=clip+"_"+k;
+    const wrap=document.createElement("div");
+    wrap.className="film";
+    wrap.style.cssText="--tone:"+color(k)+";--x:"+x+";--y:"+y;
+    wrap.innerHTML='<div class="player-label"><span class="key">'+labels[k]+'</span><span class="chip" id="g'+i+'"></span></div><div class="shot"><video playsinline preload="metadata" muted></video></div>';
+    const v=wrap.querySelector("video");
+    v.setAttribute("aria-label",clip+" "+labels[k]+" 생성 영상");
+    v.poster=data.posters[key];
+    v.src=data.videos[key];
+    v.addEventListener("error",()=>{if(v.isConnected)movieError()});
+    $("films").append(wrap);
+    $("audio-select").add(new Option(labels[k],i));
+    return v;
+  });
+  $("audio-select").add(new Option("음소거","none"));
+  const mode=$("mode").value;
+  $("obs-title").textContent=clip+" 관찰";
+  $("observation").textContent=observations[mode][clip];
+  $("movie-note").textContent=(mode==="target"?"합성 발음만 들려준 확인용 영상입니다. ":mode==="neutral"?"중립 모음 /ə/를 목표로 만든 공격음과 원음입니다. ":"‘공격’은 원래 말에 작은 잡음을 더한 조건입니다. ")+"같은 순간의 입 벌림을 숫자로 표시했습니다. 처음에는 1.40초 장면을 보여줍니다.";
+  frame=data.frame;
+  plot();
+  playLabel();
+}
+$("clips").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  clip=b.textContent;pressed("clips",b);showMovies();
+});
+$("mode").onchange=showMovies;
+$("audio-select").onchange=muteOthers;
+$("crop").onclick=()=>{
+  const zoom=$("films").classList.toggle("close");
+  $("crop").textContent=zoom?"얼굴 전체":"입 확대";
+};
+$("play").onclick=toggleMovie;
+$("seek").oninput=e=>seekTo(Number(e.target.value));
+document.querySelectorAll("[data-show]").forEach(b=>b.onclick=()=>{
+  $("mode").value=b.dataset.show;
+  showMovies();
+  $("compare").scrollIntoView();
+  $("play").focus({preventScroll:true});
+});
+const cy=g=>139-420*g;
+function plot(){
+  const svg=$("trace"),width=svg.clientWidth;
+  if(width<52)return;
+  const cx=i=>35+(width-51)*i/125;
+  let out='<g fill="#596883" font-size="12">';
+  for(let i=0;i<=3;i++){
+    const yy=cy(i/10);
+    out+='<path d="M35 '+yy+'H'+cx(125)+'" stroke="#dde4f0"/><text x="25" y="'+(yy+4)+'" text-anchor="end">'+(i/10).toFixed(1)+'</text>';
+  }
+  for(let s=0;s<=5;s++)out+='<text x="'+cx(s*25)+'" y="160" text-anchor="middle">'+s+'초</text>';
+  out+="</g>";
+  selected().forEach((k,i)=>{
+    const points=result(clip,k).g.map((g,j)=>cx(j).toFixed(2)+","+cy(g).toFixed(2)).join(" ");
+    out+='<polyline fill="none" stroke="'+color(k)+'" stroke-width="'+(i?2.25:1.8)+'" stroke-linecap="round" stroke-linejoin="round" points="'+points+'"/>';
+  });
+  out+='<g id="cursor"><path d="M0 9V141" stroke="#263552" stroke-width="1.2" stroke-dasharray="4 3"/>';
+  selected().forEach((k,i)=>out+='<circle id="dot'+i+'" r="4.5" fill="'+color(k)+'" stroke="white" stroke-width="1.7"/>');
+  svg.innerHTML=out+"</g>";
+  updateCursor(frame);
+}
+$("trace").onclick=e=>{
+  const rect=$("trace").getBoundingClientRect();
+  seekTo(Math.round(125*(e.clientX-rect.left-35)/(rect.width-51)));
+};
+window.addEventListener("resize",plot);
+
+function stopSound(){
+  sample.pause();
+  cancelAnimationFrame(soundFrame);
+  if(soundKey){
+    const row=$("sound-"+soundKey);
+    row.setAttribute("aria-pressed","false");
+    row.querySelector(".play-icon").innerHTML=icon(false);
+    row.querySelector(".sound-time").textContent="5초";
+    row.querySelector("rect").setAttribute("width",0);
+    soundKey="";
+  }
+}
+function animateSound(){
+  if(!soundKey)return;
+  const row=$("sound-"+soundKey);
+  row.querySelector(".sound-time").textContent=sample.currentTime.toFixed(1)+"초";
+  row.querySelector("rect").setAttribute("width",Math.min(480,sample.currentTime*96));
+  soundFrame=requestAnimationFrame(animateSound);
+}
+function listen(key){
+  const same=key===soundKey;
+  stopSound();
+  pauseMovies();
+  if(same)return;
+  soundKey=key;
+  const row=$("sound-"+key);
+  row.querySelector(".play-icon").innerHTML=icon(true);
+  row.setAttribute("aria-pressed","true");
+  sample.src=data.sounds[key].audio;
+  sample.play().catch(err=>{
+    if(key===soundKey&&err.name!=="AbortError"){
+      stopSound();
+      $("sound-hint").textContent="소리를 재생하지 못했습니다. 파일을 일반 브라우저에서 직접 열어 주세요.";
+    }
+  });
+  animateSound();
+}
+sample.onended=stopSound;
+const peak=Math.max(...Object.values(data.sounds).flatMap(s=>s.peaks));
+function buildAudio(ph){
+  stopSound();
+  const tag=phoneNames[ph],art="art_"+ph;
+  const list=[["clean","원음","원래 하던 말"],["rawtarget_"+ph,"목표음",tag+"만 길게"],[art,"공격음","원음 + 작은 잡음"]];
+  $("sounds").replaceChildren();
+  list.forEach(([key,title,desc],i)=>{
+    const row=document.createElement("button");
+    row.className="sound-row";
+    row.id="sound-"+key;
+    row.setAttribute("aria-pressed","false");
+    row.style.setProperty("--tone",color(key));
+    const path=data.sounds[key].peaks.map((p,j)=>{
+      const h=Math.max(.8,p*22/peak);
+      return "M"+(j*3+1)+" "+(24-h).toFixed(1)+"v"+(h*2).toFixed(1);
+    }).join("");
+    row.innerHTML='<span class="play-icon">'+icon(false)+'</span><span><b>'+title+'</b><small>'+desc+'</small></span>'+
+      '<svg class="wave" viewBox="0 0 480 48" aria-hidden="true" preserveAspectRatio="none"><defs><clipPath id="fill'+i+'"><rect width="0" height="48"/></clipPath></defs><g stroke-width="2" stroke="var(--tone)"><path d="'+path+'" opacity=".45"/><path d="'+path+'" clip-path="url(#fill'+i+')"/></g></svg><span class="sound-time">5초</span>';
+    row.onclick=()=>listen(key);
+    $("sounds").append(row);
+  });
+  $("sound-hint").textContent=({a:"/아/는 입을 크게 벌리도록 유도하는 목표입니다.",m:"/ㅁ/은 입술을 붙이고 내는 콧소리를 흉내 냈습니다.",schwa:"/ə/는 힘을 빼고 내는 중립 모음으로, 두 극단을 비교하는 대조 조건입니다."})[ph]+" 원음과 공격음에서 같은 말이 들리는지, 잡음이 느껴지는지 비교해 보세요.";
+  const sim=result("0072",art).similarity;
+  $("score-title").textContent="0072에서 "+tag+" 목표음과의 유사도";
+  $("levels").innerHTML=sim.map((s,i)=>'<div class="level" style="--tone:'+color(i?art:"clean")+'"><span>'+(i?"공격음":"원음")+'</span><div class="rail"><i style="width:'+100*s+'%"></i></div><b>'+fmt(s)+'</b></div>').join("");
+  $("score-copy").textContent="1에 가까울수록 AI가 뽑은 음성 특징이 서로 더 비슷합니다. 12개 층의 평균으로 계산한 목표 특징 로스는 "+fmt(1-sim[0])+"에서 "+fmt(1-sim[1])+"로 줄었습니다. 입 모양은 다음 단계에서 확인합니다.";
+}
+$("targets").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  pressed("targets",b);buildAudio(b.dataset.phone);
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden){pauseMovies();stopSound()}});
+function differences(c,prefix){
+  return result(c,prefix+"a").mean-result(c,prefix+"m").mean;
+}
+function signbar(v,tone){
+  const w=Math.abs(v)*350;
+  return '<div class="signbar '+(v<0?'negative':'')+'" style="--tone:var(--'+tone+');width:'+w+'%;left:'+(v<0?50-w:50)+'%"><em>'+(v>=0?"+":"−")+fmt(Math.abs(v))+'</em></div>';
+}
+function drawResults(){
+  const verdict={"0072":"예상한 방향","0031":"작은 차이","0063":"반대 방향"};
+  for(const c of data.clips){
+    $("diff-chart").insertAdjacentHTML("beforeend",'<div class="pair"><b>'+c+'</b><div class="signed">'+signbar(differences(c,"rawtarget_"),"clean")+signbar(differences(c,"art_"),"a")+'</div><span class="verdict">'+verdict[c]+'</span></div>');
+    let bars="";
+    for(const [ph,name] of Object.entries(phoneNames)){
+      const k="art_"+ph,pct=reduction(c,k);
+      bars+='<div class="bar" style="--tone:'+color(k)+'"><label>'+name+'</label><div class="rail"><i style="width:'+pct+'"></i></div><span>'+pct+'</span></div>';
+      const v=result(c,k);
+      $("all-audio").insertAdjacentHTML("beforeend",'<tr class="'+(ph==="a"?"group":"")+'"><td>'+c+'</td><td>'+name+'</td><td>'+fmt(v.pre)+'</td><td>'+fmt(v.post)+'</td><td>'+fmt(v.stoi)+'</td><td>'+v.snr.toFixed(1)+'</td></tr>');
+    }
+    $("motion-chart").insertAdjacentHTML("beforeend",'<div class="bar-line"><b>'+c+'</b><div class="bars">'+bars+'</div></div>');
+    for(const [k,name] of Object.entries(labels)){
+      const v=result(c,k);
+      $("all-motion").insertAdjacentHTML("beforeend",'<tr class="'+(k==="clean"?"group":"")+'"><td>'+c+'</td><td>'+name+'</td><td>'+v.mean.toFixed(4)+'</td><td>'+v.motion.toFixed(5)+'</td><td>'+(k.startsWith("art_")?reduction(c,k):"—")+'</td></tr>');
+    }
+  }
+  const gap=k=>fmt(result("0063",k).mean);
+  $("worked").innerHTML="<b>두 결과가 갈린 0063을 보면</b> /아/ 공격에서 입 움직임이 "+reduction("0063","art_a")+" 줄었습니다. 하지만 평균 입 벌림은 /아/가 "+gap("art_a")+", /ㅁ/이 "+gap("art_m")+"입니다. 덜 움직이게 하는 데는 효과가 있었지만, 더 크게 벌리려던 쪽이 오히려 작았습니다.";
+}
+showMovies();
+buildAudio("a");
+drawResults();
+</script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+{
+  "version": "fb-hallo-v1",
+  "date": "2026-12-17",
+  "status": "planned_unverified",
+  "dataset_root": "${MUTE_RESULTS_ROOT}",
+  "manifest_sha256": {
+    "clips.csv": "1bd2473711c58ea53266fb7b7e849ab2edc9166e36501c984d6d448cb0eb9015",
+    "tasks.csv": "7682bff8aa9a0d0ccfd93217fb64e8872ce8e86b49820c39448d50e027db1e97"
+  },
+  "source_sha256": {
+    "analysis/input_hashes.json": "9e9bf66915199557f8f79e2bbdd723f2df3b8bcb4a9a6504976898029aec534f",
+    "raw/th1kh/pairs.json": "8ad3dac7e1c288048ac7970768f1e6e9b66b54452ffbfa3b2746bdfbe3c64a85",
+    "visual-a40-pgd200-01/data/config.json": "8a8c4f79a58c238ca57ab5a16417f8a5348b615eac6cefa6db25301c3e253bcc",
+    "sources/MUTE.pdf": "c61375f5996aef2209e2af523083030148d34a22074a88c5477ebe25d14cb668",
+    "video-check/timing.json": "00c39db530834cff563b67f52b06c6e74137e40a4583ec6147d3c7294f91c136",
+    "visual-a40-pgd200-01/code/visual_v2.py": "cf5ce7efa0fd7534ee8516c8a27c2f115f282c4780e6d1e0775276294e0f1c62",
+    "MUTE/protect/protect_audio.py": "9a4e4d2cb282fe72ec4f7905ea323b73cba571176ca6cc1fa43d3c8c775c899b",
+    "MUTE/protect/protect_hallo.py": "51aa058d1fa08c0f173cd9905e4814ec1e1f693c63309de568dc384774d13a9d",
+    "MUTE/protect/audio_loss.py": "8255e096a45ddedfe60dff474a7be7082c21cd0df348655ff9d6115356806e2d",
+    "MUTE/eval/syncnet/evaluate_syncnet.py": "245137ec3a52ddb1e3584dabcdd4032afcadb27211892f6750f40e7293278f6f",
+    "MUTE/eval/evaluate_mlmd.py": "a56bfbcf82f6da6d8db63a9872ac68e0980c4531bd9c5394c06d663cf1352585",
+    "zip/harmonic-flow-bridge/src/harmonic_flow_bridge/bridge.py": "0df7d8e782c54516adb1d3be18cdfe5e0825e3aab07ec66a1363ecb7f9ab4bb7",
+    "zip/harmonic-flow-bridge/src/harmonic_flow_bridge/harmonic.py": "53edbf499f9bc3b119070d89c18647ed8e1d4233546040c2fa00e2bccbba8c71",
+    "zip/Trajectory_FB_1080p.mp4": "19d1d5d374878d837c617fe6d025b6685cb4b353273ee11ed5f21b063cf9208d"
+  },
+  "stages": {
+    "probe": {
+      "ids": [
+        "0063",
+        "0072",
+        "0031",
+        "0032"
+      ],
+      "updates": 20,
+      "checkpoints": [
+        1,
+        5,
+        10,
+        20
+      ],
+      "arms": [
+        "C",
+        "M",
+        "H"
+      ],
+      "models": [
+        "Hallo"
+      ],
+      "workload": {
+        "blocks_per_arm": 4,
+        "tasks": {
+          "cache": 4,
+          "render": 12,
+          "optimize": 8
+        },
+        "pgd_updates": 160,
+        "hallo_render_blocks_with_cache": 16
+      }
+    },
+    "development": {
+      "ids": [
+        "0058",
+        "0047",
+        "0037",
+        "0036",
+        "0077",
+        "0040",
+        "0065",
+        "0020"
+      ],
+      "updates": 50,
+      "checkpoints": [
+        1,
+        5,
+        10,
+        25,
+        50
+      ],
+      "arms": [
+        "C",
+        "M",
+        "H",
+        "R",
+        "U",
+        "F"
+      ],
+      "models": [
+        "Hallo"
+      ],
+      "workload": {
+        "blocks_per_arm": 61,
+        "tasks": {
+          "cache": 8,
+          "render": 48,
+          "optimize": 40
+        },
+        "pgd_updates": 2000,
+        "hallo_render_blocks_with_cache": 427
+      }
+    },
+    "evaluation": {
+      "ids": [
+        "0002",
+        "0005",
+        "0007",
+        "0009",
+        "0010",
+        "0011",
+        "0012",
+        "0013",
+        "0014",
+        "0017",
+        "0019",
+        "0021",
+        "0023",
+        "0024",
+        "0025",
+        "0027",
+        "0028",
+        "0029",
+        "0034",
+        "0035",
+        "0038",
+        "0039",
+        "0043",
+        "0044",
+        "0045",
+        "0046",
+        "0048",
+        "0050",
+        "0051",
+        "0052",
+        "0053",
+        "0055",
+        "0056",
+        "0057",
+        "0059",
+        "0060",
+        "0062",
+        "0064",
+        "0066",
+        "0068",
+        "0069",
+        "0071",
+        "0073",
+        "0075",
+        "0076",
+        "0079",
+        "0081",
+        "0082",
+        "0084",
+        "0086"
+      ],
+      "updates": 200,
+      "checkpoints": [
+        1,
+        10,
+        20,
+        25,
+        50,
+        100,
+        150,
+        200
+      ],
+      "arms": [
+        "C",
+        "M",
+        "H"
+      ],
+      "models": [
+        "Hallo",
+        "Audio2Head",
+        "SadTalker"
+      ],
+      "workload": {
+        "blocks_per_arm": 404,
+        "tasks": {
+          "cache": 50,
+          "render": 450,
+          "optimize": 100
+        },
+        "pgd_updates": 20000,
+        "hallo_render_blocks_with_cache": 1616
+      }
+    }
+  },
+  "purpose": "Test whether gradient RMS-balanced harmonic mouth endpoint guidance improves MUTE transfer at matched waveform budget. No phoneme or reference mouth target.",
+  "design": {
+    "split": "Preserve TH1KH dev 36 / eval 50. Use 4 technical probes and 8 full-length dev clips. Remaining 24 reserved.",
+    "dev8_selection": "Order dev IDs by SHA256('fb-dev8-v1:'+id), restrict to duration <= 8.06 s, exclude probe IDs and 0016, take first 8.",
+    "pairing": "Cycle within each dev group in listed order. For evaluation, use existing raw/th1kh/pairs.json. Check identity metadata before running. Same-speaker evaluation uses input clip's own portrait.",
+    "input_keys": "Four-digit zero-padded IDs are strings. All file paths in clips.csv relative to dataset_root. stage and clip identify one task group. wav_key identifies one shared WAV across models.",
+    "forbidden_inputs": [
+      "phone targets",
+      "visual target frames",
+      "previously optimized audio"
+    ],
+    "seed": 42,
+    "shared_rng": "Independent named streams for initialization, baseline attention target, KL state and rendering. Same initial waveform per clip across all optimized arms.",
+    "extra_seeds": "43 and 44 on first 10 sorted eval IDs for optional rerender only. Not part of tasks.csv."
+  },
+  "arms": {
+    "C": "Unmodified input",
+    "M": "Original MUTE",
+    "H": "MUTE + harmonic bridge",
+    "R": "MUTE + repulsion only (-mean log(dC+tau))",
+    "U": "MUTE + bridge to mean of unique spatial boundary tokens per frame",
+    "F": "Harmonic bridge + 5 STFT only. Reuse lambda from H at first update."
+  },
+  "pgd": {
+    "sr": 16000,
+    "initialization": "same original waveform plus synchronized U[-eps,eps] start, projected to legal range",
+    "linf": 0.004,
+    "step": 0.0002,
+    "phase_kl_fraction": 0.1,
+    "phase_kl_round": "ceil",
+    "phase_kl_weight": 1,
+    "phase_embed_weight": 1,
+    "stft_weight": 5,
+    "min_timestep_mute": 200,
+    "loss_direction": "min",
+    "waveform_format": "float32 WAV",
+    "selection": "post-update final only",
+    "unet_mute_kl_frames": 1,
+    "shared_dynamic_range": [
+      -1,
+      1
+    ]
+  },
+  "hallo": {
+    "frame_size": [
+      512,
+      512
+    ],
+    "fps": 25,
+    "ddim_steps": 40,
+    "cfg_scale": 3.5,
+    "eta": 0,
+    "parameterization": "v_prediction",
+    "clip_frames": 16,
+    "motion_frames": 2,
+    "latent_state": "cache original audio + donor portrait. Freeze x_t, reference, previous clean motion frames and final C. Record actual DDIM t from runtime.",
+    "bridge_condition": "separate(a) + delta during surrogate, rerun real separator on exported wav before standard Hallo inference",
+    "audio_context": "Full utterance Wav2Vec2 and neighboring frame context, then select current block. Stop gradients on cache only."
+  },
+  "bridge": {
+    "mask": "mask_2_0 >= 0.5, H=W=64, exclude global frame zero and all padding",
+    "temporal_weight": 0,
+    "neighbors": 4,
+    "solver_tolerance": 1e-05,
+    "solver_iterations": 2000,
+    "clean_estimate": "sqrt(alpha_bar[t])*x_t - sqrt(1-alpha_bar[t])*v_cfg",
+    "distance": "half squared L2 of unit-normalized token vectors",
+    "tau": 1e-06,
+    "term": "mean(log(dYB+tau)-log(dYC+tau))",
+    "weight": "RMS(grad_wave L_MUTE) / (RMS(grad_wave term)+1e-12) at first update, then frozen per clip and arm. R and U calibrate separately. Reject zero or nonfinite norms.",
+    "ddim_indices_zero_based": [
+      8,
+      16,
+      24,
+      32
+    ],
+    "block_and_step": "For k starting at 0, b=k mod n, j=(floor(k/n)+b) mod 4. n counts eligible blocks. Log actual timestep and valid rows.",
+    "independent_score": "fixed probe bank before and after PGD; no evaluation data or evaluation portrait in optimization"
+  },
+  "go_no_go": {
+    "probe": "Four finite nonzero bridge gradients, max residual <=1e-5, saved L_inf <=0.004 and complete standard renders. Inspect 0032 separately.",
+    "development": "At least 5/8 H beats M on clean-audio SyncNet confidence, mean M-H >0 and at least 7/8 H pass clip-level audio and visual QC. Review R/U/F before any harmonic-specific claim."
+  },
+  "analysis": {
+    "primary_models": [
+      "Audio2Head",
+      "SadTalker"
+    ],
+    "secondary_model": "Hallo",
+    "primary_audio": "unchanged external waveform for every arm of a clip",
+    "secondary_audio": "matching delivered waveform",
+    "metric": "SyncNet confidence",
+    "vshift": 15,
+    "positive_direction": "lower confidence in H",
+    "contrast": "per clip mean of Conf(M)-Conf(H) over both transfer models, equal weights",
+    "estimator": "mean of valid paired clip contrasts",
+    "minimum_joint_pairs": 45,
+    "minimum_mean_gain": 0.3,
+    "require_both_model_gains_positive": true,
+    "require_clean_minus_H_positive": true,
+    "ci": "paired percentile bootstrap at clip level, keeping models and arms together",
+    "ci_level": 0.95,
+    "bootstrap_samples": 10000,
+    "bootstrap_seed": 20261217,
+    "require_ci_lower_above": 0,
+    "sensitivity": "Set missing or visually invalid joint pairs to -1 for a stress test and require positive mean on all 50. Also publish individual failures and raw measurable scores.",
+    "primary_seed": 42
+  },
+  "qc": {
+    "valid_track_fraction_min": 0.95,
+    "max_normalized_nonlip_drift": 0.035,
+    "upper_motion_ratio_min_if_clean_dynamic": 0.25,
+    "clean_dynamic_floor": 0.0005,
+    "closed_gap_threshold_report_only": 0.04,
+    "clip_snr_db_min": 30,
+    "clip_stoi_min": 0.95,
+    "minimum_h_audio_pass_count": 45,
+    "max_corpus_wer_pp_increase_over_m": 2,
+    "max_mean_pesq_wb_loss_vs_m": 0.1,
+    "quality_conditions": "Apply same detector and visual screens to C,M,H. Require >=45/50 H visual passes per model. Require H count of visual failures <= M count +2 per model. Missing audio and visual measurements are failures.",
+    "threshold_status": "Proposed design thresholds. No measured FB result."
+  },
+  "resources": {
+    "gdebug01": "brief technical validation on currently available GH200 only",
+    "normal": "no submission without separate authorization",
+    "max_parallel_clips": 4,
+    "unit_of_parallelism": "one clip per free GPU, no splitting dependent frames",
+    "avoid": [
+      "local model runs",
+      "automated paid submission"
+    ],
+    "output_local": "${MUTE_RESULTS_ROOT}/flow-bridge-v1/<run_id>",
+    "scratch": "/scratch/${USER}/mute/runs/<run_id>",
+    "archive": "/appsdata/${USER}/mute/results/<run_id>"
+  }
+}

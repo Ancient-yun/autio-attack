@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flow Bridge 실험 보고서 | TH1KH DEV 8</title>
+<style>
+:root{color-scheme:light;--ink:#142f43;--body:#243e50;--dim:#506677;--soft:#f1f5f8;--line:#d5e0e7;--c:#64778b;--m:#3156ae;--h:#007165;--fail:#a24030;--base:white}
+*{box-sizing:border-box}html{scroll-padding-top:15px}body{margin:0;font:16px/1.68 'Pretendard','Malgun Gothic',AppleSDGothicNeo,system-ui,sans-serif;background:var(--base);color:var(--body);font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word}
+main{max-width:1130px;margin:auto;padding:0 28px 56px}header,header nav,.row,.group,.control,.toolbar,.caption,.axislabel,.sectionhead{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header,.toolbar,.control,.caption,.axislabel,.sectionhead{justify-content:space-between}header{padding:17px 0 14px;border-bottom:1px solid var(--line);font-size:14px}header a{text-decoration:none;color:var(--dim)}header nav{gap:19px}
+.mark{color:var(--ink);font-size:15px;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}.mark svg{width:33px;height:22px}
+h1,h2,h3,h4,p,figure{margin:0}h1,h2,h3,h4{color:var(--ink);line-height:1.33;letter-spacing:-.045em}h1{font-size:clamp(27px,3.32vw,41px);margin-bottom:11px}h2{font-size:clamp(22px,2.5vw,30px);margin:0 0 15px}h3{font-size:19px;margin:25px 0 8px}h4{font-size:16px;margin:12px 0 5px}.lead{padding:29px 0 24px}.lead p{max-width:920px;font-size:17px}.lead strong{font-weight:700}
+p+p{margin-top:10px}strong,b,th{color:var(--ink)}.dim,.caption,small,.note{font-size:14px;line-height:1.6;color:var(--dim)}.note{margin:10px 0}.ok{color:var(--h)!important}.weak{color:var(--fail)!important}.txtM{color:var(--m)}.txtH{color:var(--h)}a{color:var(--m);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--h);cursor:pointer}button,select{font-size:14px;background:var(--base);border:1px solid var(--line);border-radius:7px;min-height:35px;padding:5px 10px;line-height:1.4}button:hover,select:hover{background:var(--soft)}:focus-visible{outline:3px solid #388ed8;outline-offset:2px}label{display:inline-flex;align-items:center;gap:5px;font-size:14px}input[type=checkbox]{width:16px;height:16px;margin:0}input[type=range]{height:19px;margin:0}
+#viewer{padding:0 0 13px;scroll-margin-top:12px}#viewer:fullscreen,.wide{background:var(--base);padding:16px max(12px,calc((100vw - min(96vw,1450px))/2));overflow:auto}.wide{position:fixed;inset:0;z-index:9}
+#tabs{display:flex;gap:4px;flex-wrap:wrap}#tabs button{min-width:48px;padding:4px 8px;font-weight:650;border-color:transparent;background:var(--soft)}#tabs button:hover{border-color:var(--h)}#tabs button[aria-pressed=true],#play,.button{color:#fff;background:#15425c;border-color:#15425c}#play{min-width:82px;font-weight:650}#play:hover,.button:hover{background:#1b597a}#mode{font-weight:650;max-width:100%}#raw{min-width:101px}.toolbar{margin-bottom:12px}.group{gap:6px}
+.stage{background:#102738;color:#eef6fa;position:relative;border-radius:12px;overflow:hidden}.stage #captions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:15px;font-weight:650;text-align:center;padding:7px 0}.stage #captions span+span{border-left:1px solid #7890a0}.stage canvas{display:block;width:100%;height:auto;cursor:crosshair}.stage:after{content:"";position:absolute;top:39px;bottom:0;width:33.3333%;left:33.3333%;border-inline:1px solid #ffffff88;pointer-events:none}#loading{position:absolute;inset:0;z-index:2;background:rgba(11,30,50,.85);color:#fff;padding:45px 20px;text-align:center}
+#ramp{display:inline-block;width:113px;height:9px;border-radius:2px}#legend{white-space:nowrap}#legend:not([hidden]){display:flex;align-items:center;gap:7px}#opacity{width:95px}.controls{margin:12px 0}#frame,#time{font-size:14px;min-width:107px;text-align:right}.control{gap:9px}#scrub{display:block;width:100%;margin:0 0 9px}.caption{gap:10px;margin-top:9px}.caption #hint{flex:1 1 350px}.caption#meter{font-size:13px;min-height:25px}#inspect{font-size:13px}.control .group+label{color:var(--dim)}
+.chart{margin-top:14px;background:var(--soft);padding:12px 14px 8px;border-radius:9px}.axislabel{font-size:14px}.axislabel button{min-height:27px;padding:3px 9px;font-size:13px}.sw{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:4px}.axislabel b{font-size:14px}#series{height:68px;display:block;width:100%;cursor:pointer}#series *{vector-effect:non-scaling-stroke}#axis{font-size:11px;color:var(--dim)}.clipline{margin-top:13px}#measure{font-size:14px;font-weight:600;color:var(--ink)}.control select{background:#f9fbfc}#frame{white-space:nowrap}#clipstats{font-size:15px}.clipline p{margin-top:5px;font-size:15px}#downloads{font-size:13px;gap:14px;margin:9px 0 0}#downloads a{text-decoration:none}#downloads a:hover{text-decoration:underline}
+section.chapter{margin-top:31px;border-top:1px solid var(--line);padding-top:29px}.chapter>p,.story{max-width:925px}.chapter>p+p{margin-top:8px}.chapter h2+figure{margin-top:12px}
+.scroll{overflow:auto;margin:15px 0 8px;max-width:100%}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap;line-height:1.42}th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}thead th{padding-top:9px;padding-bottom:9px;font-weight:600;font-size:13px;color:var(--dim);background:var(--soft)}.clipbtn{border:0;min-height:0;padding:3px 4px;color:var(--m);font-weight:700;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}tr.focus td{background:#e7f5f1;color:#123951;font-weight:650}tbody tr:hover{background:var(--soft)}.barcol{width:24%;min-width:156px}.bar{height:13px;position:relative}.bar:before{content:'';position:absolute;top:-5px;bottom:-5px;left:25%;border-left:1px solid #718492}.bar i{position:absolute;border-radius:2px;height:100%;top:0}.rowlink{border:0;padding:0;font-weight:700;color:var(--m);background:none}.caption-measure{margin:8px 0 0;font-size:13px;color:var(--dim)}
+.readout{padding:16px 20px 16px;border-left:4px solid var(--h);background:#eff7f6;margin:17px 0;color:#204151;font-size:15px}.readout b,.readout strong{color:#104637}.duo{display:grid;grid-template-columns:1fr 1fr;gap:23px;margin:17px 0}.duo h3{margin-top:0}.duo p{font-size:15px}.duo svg,.plot{display:block;width:100%;height:auto}.duo figcaption{font-size:14px;color:var(--dim)}.duo .scroll{margin:4px 0 8px}svg text{font-family:inherit;fill:var(--body)}.sample{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}.sample figure{min-width:0}.sample small{display:block}.sample button{padding:0;overflow:hidden;width:100%;border:0;border-radius:9px;display:block;position:relative;background:#0f293f}.sample img{display:block;width:100%}.sample figcaption{font-size:14px;line-height:1.6;padding-top:7px}.sample figcaption b{display:block;margin-bottom:2px}
+legend{font-weight:700}details{margin:15px 0 0;border-block-start:1px solid var(--line);padding:12px 0 0}summary{font-weight:700;cursor:pointer;color:var(--ink)}details p,li{font-size:15px}li+li{margin-top:8px}ol,ul{padding-left:23px}details[open] summary{margin-bottom:10px}.files{display:flex;gap:10px 18px;flex-wrap:wrap;font-size:14px}.files a{display:inline-block}.button{text-decoration:none;display:inline-block;border-radius:6px;padding:7px 14px;font-size:14px}.sourcegrid{display:grid;grid-template-columns:140px 1fr;gap:10px 14px;margin-top:17px;font-size:15px}.sourcegrid dt{font-weight:700;color:var(--ink)}.sourcegrid dd{margin:0}footer{padding:18px 0;margin-top:31px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}code{font-size:.9em;word-break:break-all}#noscript{color:var(--fail)}
+.atlasgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 12px;margin-top:12px}
+.atlasgrid figure{min-width:0}.atlasgrid button{display:block;width:100%;padding:0;overflow:hidden;border:0;border-radius:9px}
+.atlasgrid img{display:block;width:100%}.atlasgrid figcaption{font-size:13px;color:var(--dim);margin-top:4px}.atlasgrid b{font-size:14px}
+@media(max-width:770px){.atlasgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.atlasgrid figcaption{font-size:12px}}
+@media(max-width:860px){.toolbar{gap:8px}main{padding:0 17px 34px}.duo{grid-template-columns:1fr;gap:18px}.duo figure{max-width:610px}header nav{gap:13px}.lead{padding:20px 0 18px}.lead p{font-size:16px}.sample{gap:10px}.sourcegrid{grid-template-columns:125px 1fr}}
+@media(max-width:590px){main{padding:0 12px 28px}body{font-size:15px}header{padding:12px 0;gap:8px}header nav{font-size:13px;gap:14px}.stage #captions{font-size:12px;padding:5px 0}.stage:after{top:28px}.stage{border-radius:7px}#tabs{width:100%;gap:3px}#tabs button{flex:1;min-width:31px;font-size:12px;min-height:32px;padding:4px 2px}#mode{font-size:13px;max-width:52vw}.toolbar button,.control button,.control select,.caption button,.caption label,.control label{font-size:13px;padding:4px 6px}#raw{min-width:0}#play{min-width:68px}.control{gap:7px}.caption{margin-top:6px;gap:5px}.axislabel{gap:5px}.chart{padding:8px}.axislabel .group{gap:7px}.axislabel,.axislabel b{font-size:13px}.sample{grid-template-columns:1fr}.sample figure{display:grid;grid-template-columns:40% 1fr;gap:11px;align-items:center}.sample figcaption{padding-top:0;font-size:13px}.sourcegrid{grid-template-columns:1fr;gap:2px}.sourcegrid dd{margin-bottom:8px}#time,#frame{font-size:13px;text-align:left;min-width:0}.readout{padding:11px 14px}th,td{padding:8px 7px}table{font-size:13px}.scroll td:first-child,.scroll th:first-child{position:sticky;left:0;background:var(--base);z-index:1}.scroll th:first-child{background:var(--soft)}.clipline p{font-size:14px}#viewer:fullscreen .caption{font-size:12px}#viewer:fullscreen .stage canvas{max-height:510px}#viewer:fullscreen .stage{width:min(100%,1530px);margin:auto}}
+@media(max-width:590px){
+ .toolbar .group{display:grid;grid-template-columns:minmax(0,1fr) auto auto;width:100%;gap:4px}
+ #mode{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
+ #speed,#sound{min-width:0;width:100%}.controls .control>.group{width:100%;display:grid;grid-template-columns:62px 31px 31px minmax(55px,4fr) minmax(80px,6fr);gap:4px}
+ #play{min-width:0}#speed,#sound{padding:3px}#legend #ramp{width:86px}#clipstats{line-height:1.75}
+ #tabs button{padding:2px 0;font-size:12px}#guide{font-size:12px}.stage #captions{font-size:11px}
+ .chart .axislabel:first-child{display:grid;grid-template-columns:1fr auto;gap:5px}.chart .axislabel:first-child select{grid-column:1/-1}
+ .chart .axislabel .group{gap:6px}.chart .axislabel b,.chart .axislabel{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}@media print{main{max-width:none;padding:0}nav,.toolbar,.controls,#downloads,#meter,.files,.button,#loading,.axislabel button{display:none!important}body{font-size:11pt}section,figure,table{break-inside:avoid}.scroll{overflow:visible}th,td{font-size:9pt;padding:4px}.stage,svg,.bar,.readout{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><main>
+<header><div class="mark"><svg viewBox="0 0 34 22" aria-hidden="true"><path d="M1 11h3m2-5v10m4-14v18m4-13v8m4-11v14m4-9v4m4-11v18m4-13v8" stroke="#007165" stroke-width="2.7" stroke-linecap="round"/></svg><b>Flow Bridge</b> <span>TH1KH 연구 보고서</span></div><nav><a href="#viewer">영상</a><a href="#outcome">성능</a><a href="#spatial">어텐션</a><a href="#quality">음질</a><a href="#method">측정 방법</a></nav></header>
+<div class="lead">
+<h1>립싱크를 더 낮추고 음질도 지킨 클립은 1개</h1>
+<p>8개 클립 중 6개에서 Flow Bridge가 MUTE보다 음성과 입 움직임의 일치도를 더 낮췄습니다. 두 품질 기준을 통과한 클립은 0036과 0077이었고, 이 중 MUTE를 앞선 클립은 <strong>0036</strong>입니다.</p>
+</div>
+<section id="viewer" tabindex="0" aria-label="전체 화면 어텐션 비교 재생기">
+<div class="toolbar"><div id="tabs" aria-label="클립 선택"></div>
+<div class="group"><select id="mode" aria-label="관찰 항목">
+<optgroup label="공간 자기 어텐션"><option value="visual">공간 어텐션</option><option value="delta">공간 어텐션 차이</option><option value="raw">생성 영상</option></optgroup>
+<optgroup label="음성 교차 어텐션 · 최대 가중치"><option value="full">음성 집중도 · 전체 움직임</option><option value="face">음성 집중도 · 얼굴</option><option value="lip">음성 집중도 · 입술</option></optgroup>
+<optgroup label="음성 교차 어텐션 · JS 발산"><option value="js_full">음성 분포 차이 · 전체 움직임</option><option value="js_face">음성 분포 차이 · 얼굴</option><option value="js_lip">음성 분포 차이 · 입술</option></optgroup>
+<optgroup label="출력 동영상"><option value="rgb">픽셀 차이 · 주요 조건</option><option value="ablation">대조군 생성 영상</option><option value="rgb2">픽셀 차이 · 대조군</option></optgroup></select>
+<button id="raw">생성 영상만</button><button id="expand">전체 화면</button></div></div>
+<div class="stage"><div id="captions"><span>원음 C</span><span>MUTE M</span><span>Flow Bridge H</span></div>
+<canvas id="canvas" width="1152" height="384" aria-label="선택한 클립의 세 조건을 같은 프레임으로 나란히 표시합니다."></canvas><div id="loading">비교 영상을 준비하고 있습니다.</div></div>
+<noscript><p id="noscript">이 보고서의 재생기에는 JavaScript가 필요합니다. <a href="media/DEV8-visual.mp4">전체 MP4 영상</a>도 제공합니다.</p></noscript>
+<div class="caption"><span id="hint"></span><div id="legend"><span id="low"></span><span id="ramp"></span><span id="high"></span></div></div>
+<div class="controls"><input id="scrub" type="range" min="0" max="67" value="0" aria-label="프레임 선택">
+<div class="control"><div class="group"><button id="play">▶ 재생</button><button id="prev" aria-label="이전 프레임">◀</button><button id="next" aria-label="다음 프레임">▶</button>
+<select id="speed" aria-label="재생 속도"><option value="0.25">0.25배</option><option value="0.5">0.5배</option><option value="1" selected>1배</option></select>
+<select id="sound" aria-label="재생할 음성"><option value="C">원음 C</option><option value="M">MUTE 음성</option><option value="H">Flow Bridge 음성</option><option value="none">음소거</option></select></div>
+<label><input type="checkbox" id="sequence">연속 재생</label><span id="frame"></span><span id="time"></span></div></div>
+<div class="caption" id="meter"><span id="inspect"></span><div class="group"><label>색 농도 <input id="opacity" type="range" min="0" max="100" value="72"></label> <label><input type="checkbox" id="outline">영역 경계</label></div></div>
+<div class="chart"><div class="axislabel"><select id="measure" aria-label="시간별 원음 대비 변화"><option value="tv">공간 어텐션 변화 (TV)</option><option value="js">입 주변 음성 분포 변화 (JS)</option><option value="gap">입 벌림 차이</option><option value="rgb">픽셀 차이</option></select>
+<div class="group"><span><i class="sw" style="background:var(--m)"></i>M <b id="mval"></b></span> <span><i class="sw" style="background:var(--h)"></i>H <b id="hval"></b></span></div>
+<button id="peak">최대 변화</button></div>
+<svg id="series" role="img" aria-label="프레임마다 원음 영상과 비교한 각 조건의 차이. 그래프를 누르면 해당 시점으로 이동합니다." viewBox="0 0 1000 66" preserveAspectRatio="none">
+<path d="M0 4H1000 M0 33H1000 M0 63H1000" fill="none" stroke="#c4d3dc" stroke-dasharray="3 4"/>
+<polyline id="CMPath" fill="none" stroke="var(--m)" stroke-width="1.8"/><polyline id="CHPath" fill="none" stroke="var(--h)" stroke-width="2.4"/>
+<line id="cursor" x1="0" x2="0" y1="0" y2="66" stroke="#112c46" stroke-width="1.6"/></svg>
+<div class="axislabel dim"><span><span id="metricname">TV 거리</span> 0 ~ <span id="axis"></span></span><span id="thispeak"></span></div></div>
+<p id="guide" class="caption-measure"></p><div class="clipline"><div id="clipstats"></div><p id="clipnote"></p><div id="downloads" class="row"></div></div>
+</section>
+__BODY__
+<footer>한강에서 실행한 TH1KH DEV 8 분석 &nbsp; / &nbsp; 2026년 12월 18일 &nbsp; / &nbsp; <code>fb-dev8-20261218-0005</code></footer>
+</main>
+<script>const DB=__DB__;window.frameStore={};</script>
+__PACKETS__
+<script>
+__JS__
+</script>
+</body></html>

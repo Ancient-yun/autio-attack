@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연구 1 축소 시험 결과</title>
+<meta name="claude:search" content="MUTE 후속 연구 1의 축소 시험 결과 보고서. 음성에 넣은 보호 잡음이 말하는 얼굴 생성기의 입 모양을 한 모양으로 고정하는지 클립 3개로 확인한 결과를 입 벌림 그래프, 생성 영상, 막대 차트로 보여 준다. 짙은 남색 바탕에 하늘색과 분홍 선. 실험 보고서, 연구 노트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0c2b4a;--ln:rgba(255,255,255,.15);--ink:#fff;--mu:#b7c8dc;--sky:#8fd3ff;--pk:#ff5c8a;--cl:#9fb3c8}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--bg2)}
+.w{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(32px,4.6vw,52px);line-height:1.15;margin:.2em 0 .4em;letter-spacing:-.01em}
+h2{font-weight:400;font-size:clamp(24px,2.8vw,34px);line-height:1.25;margin:0 0 .6em;max-width:34em}
+h3{font-weight:600;font-size:17px;margin:0 0 .3em}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--sky)}
+.mu{color:var(--mu)}
+.sm{font-size:14px}
+.meta{color:var(--mu);font-size:14px;margin:0}
+.hero{display:grid;gap:clamp(20px,3vw,48px);align-items:start}
+@media(min-width:980px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.lede{font-size:17px}
+.strip{margin:0 0 6px}
+.strip div{font-size:14px;color:var(--mu)}
+.strip div b{color:var(--ink);font-weight:600}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:13px "Hanken Grotesk","Noto Sans KR",sans-serif;fill:var(--mu)}
+.tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--ln);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5)}
+button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:8px}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;border-top:1px solid var(--ln);padding-top:24px;margin-top:clamp(24px,3vw,40px)}
+.kf b{display:block;font-weight:300;font-size:clamp(34px,4vw,48px);line-height:1.1}
+.kf .hi{color:var(--pk)}
+.kf span{color:var(--mu);font-size:14px}
+.nav{display:flex;gap:6px 22px;padding-block:14px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);white-space:nowrap}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 0}
+.nav a:hover{color:var(--sky)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.two{display:grid;gap:clamp(24px,4vw,56px)}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.three{display:grid;gap:24px}
+@media(min-width:760px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.br{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:10px;margin:4px 0;font-size:14px}
+.tr{position:relative;height:22px}
+.tr i{position:absolute;top:3px;height:16px;border-radius:2px}
+.tr b{position:absolute;top:0;font-weight:400;font-size:13px;line-height:22px;white-space:nowrap}
+.zero::before{content:"";position:absolute;left:var(--z);top:-4px;bottom:-4px;border-left:1px solid rgba(255,255,255,.45)}
+.grp{margin-bottom:18px}
+.grp h4{margin:0 0 4px;font-size:15px;font-weight:600}
+.vt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(45%,300px),1fr));gap:16px}
+.vg figure{margin:0}
+.vg video{width:100%;aspect-ratio:1;display:block;background:#000;border-radius:4px}
+.vg figcaption{font-size:14px;padding-top:6px}
+.vg figcaption b{font-weight:600}
+.crop{position:relative;margin:24px 0 0}
+.crop img{display:block;width:100%;max-width:100%;border-radius:4px}
+.crop span{position:absolute;left:8px;margin-top:8px;background:rgba(10,37,64,.85);padding:2px 8px;border-radius:3px;font-size:14px}
+.db{position:relative;height:22px}
+.db s{position:absolute;top:10px;height:2px;text-decoration:none}
+.db u,.db em{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;margin-left:-7px}
+.db u{border:2px solid #fff}
+.db b{position:absolute;top:0;font-weight:400;font-size:13px;line-height:22px;white-space:nowrap}
+.ly{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1fr);gap:4px 10px;align-items:center;font-size:13px}
+.ly .tr{height:18px}.ly .tr i{top:2px;height:14px}.ly .tr b{line-height:18px}
+.st .tr{background:linear-gradient(90deg,transparent calc(var(--m1) - 1px),rgba(255,255,255,.35) calc(var(--m1) - 1px),rgba(255,255,255,.35) var(--m1),transparent var(--m1),transparent calc(var(--m2) - 1px),rgba(255,255,255,.35) calc(var(--m2) - 1px),rgba(255,255,255,.35) var(--m2),transparent var(--m2))}
+.st .hd .tr{background:none;height:20px}
+.st .hd b{color:var(--mu);transform:translateX(-50%)}
+ul,ol{margin:0 0 1em;padding-left:1.2em}
+li{margin:.3em 0;max-width:68ch}
+dl{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 24px;margin:0}
+@media(min-width:760px){dl{grid-template-columns:9em minmax(0,1fr)}}
+dt{color:var(--mu);font-size:15px}
+dd{margin:0 0 10px}
+audio{width:100%;max-width:320px;height:40px}
+.au{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.au div{font-size:14px}
+code{font-size:14px;overflow-wrap:anywhere;color:var(--mu)}
+details{margin-top:24px;border-top:1px solid var(--ln);padding-top:12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;font-size:14px;width:100%;min-width:640px}
+th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--ln);white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{color:var(--mu);font-weight:400}
+.note{border-left:2px solid var(--pk);padding-left:14px}
+footer{color:var(--mu);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="w">
+<div class="hero">
+<div>
+<p class="meta">MUTE 후속 연구 1 · 축소 시험 · 2026-12-13 · 클립 3개, 합성 목표음, Hallo 1종, 시드 1</p>
+<h1>입 모양 고정은 3개 클립 중 1개에서만 의도대로 됐습니다</h1>
+<p class="lede">보호 음성은 원음과 거의 같게 들리고(SNR 19–20 dB), 보호 영상의 입 움직임은 아홉 경우 모두 원음 영상보다 줄었습니다. 하지만 /아/로 벌린 채, /ㅁ/로 다문 채처럼 입 모양을 골라 고정하는 효과는 0072에서만 나왔습니다.</p>
+<p class="lede">생성기 자체는 목표음을 그대로 넣으면 세 클립 모두 /아/에서 입을 더 벌립니다. 그러니 실패 원인은 생성기가 아니라, 보호 잡음이 입 모양 정보를 끝까지 실어 나르지 못하는 데 있습니다.</p>
+<p class="mu sm">오른쪽은 프레임별 입 벌림 g(입술 안쪽 간격 ÷ 양 눈꼬리 거리)입니다. 세 줄은 같은 세로축을 씁니다. 아래 버튼으로 다른 조건을 겹쳐 볼 수 있습니다.</p>
+</div>
+<div id="hero">
+<figure class="strip"><div><b>0072</b> · 의도대로 · D <span id="d0072"></span></div><svg id="s0072" data-h="210"></svg></figure>
+<figure class="strip"><div><b>0031</b> · 차이 없음 · D <span id="d0031"></span></div><svg id="s0031" data-h="140"></svg></figure>
+<figure class="strip"><div><b>0063</b> · 반대 방향 · D <span id="d0063"></span></div><svg id="s0063" data-h="160"></svg></figure>
+<div class="tg" id="tg"></div>
+</div>
+</div>
+<div class="kf">
+<div><b class="hi">1 / 3</b><span>입 모양을 골라 고정한 클립 (0072)</span></div>
+<div><b id="kd"></b><span>0072의 D = g(/아/) − g(/ㅁ/), 보호 음성 기준</span></div>
+<div><b id="ks"></b><span>/ə/ 보호의 입 움직임 감소폭, 세 클립 모두</span></div>
+<div><b id="kq"></b><span>STOI 범위 (우리 MUTE 재현 0.896)</span></div>
+</div>
+</div>
+</header>
+
+<nav class="band" style="padding-block:0"><div class="w scroll nav">
+<a href="#result">결과</a><a href="#video">영상</a><a href="#cause">원인</a><a href="#audio">음질</a><a href="#method">방법</a><a href="#next">다음 단계</a><a href="#files">파일</a>
+</div></nav>
+
+<section class="band" id="result">
+<div class="w">
+<h2>모양 선택은 0072에서만 됐고, 입을 가장 잘 굳힌 목표는 /ə/였습니다</h2>
+<div class="two">
+<div>
+<h3>/아/와 /ㅁ/의 입 벌림 차이 D</h3>
+<p class="mu sm">0보다 크면 /아/ 쪽 입이 더 벌어진 것입니다. 흐린 막대는 합성 목표음을 Hallo에 그대로 넣은 확인용 영상, 흰 막대는 보호 음성 영상입니다.</p>
+<div id="dbars"></div>
+<p class="sm" style="margin-top:16px">목표음을 그대로 넣으면 세 클립 모두 D가 양수이므로 Hallo는 이 모양들을 만들 수 있습니다. 보호 음성에서는 0072만 비슷한 크기(+0.035)를 냈고, 0031은 0에 가깝고, 0063은 반대로 나왔습니다.</p>
+</div>
+<div>
+<h3>원음 영상 대비 입 움직임 변화</h3>
+<p class="mu sm">입 움직임은 프레임 사이 g 변화량의 평균입니다. 막대가 길수록 입이 더 굳은 것입니다.</p>
+<div id="mbars"></div>
+<p class="sm" style="margin-top:8px">/ə/ 보호는 세 클립 모두에서 움직임을 57–75% 줄였고, 0072와 0063에서는 /아/ 보호보다 입을 더 벌렸습니다. 지금 결과는 "발음으로 모양을 고른다"(계획서 H2)보다 "고정된 목표라면 무엇이든 입이 굳는다"에 가깝습니다. 다만 합성 /아/·/ㅁ/가 실제 발음과 달라서 생긴 결과일 수 있습니다.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="video">
+<div class="w">
+<h2>0072는 /아/에서 벌린 채, /ㅁ/에서 다문 채로 굳습니다</h2>
+<p class="mu sm">각 영상의 소리는 Hallo에 넣은 음성 그대로입니다. 보호 영상에는 보호 음성이, 확인용 영상에는 합성 목표음이 들어 있습니다. 모두 5초이고, 시드는 42입니다.</p>
+<div class="vt" id="vt"></div>
+<div class="tg" style="margin:0 0 16px"><button id="pa">처음부터 함께 재생 (소리 끔)</button><button id="ps">모두 정지</button></div>
+<div class="vg" id="vg"></div>
+<figure class="crop"><img id="crop" src="img/0072_mouth.png" alt="원음, /아/ 보호, /ㅁ/ 보호 영상의 입 부분을 같은 4개 시점에서 잘라 세 줄로 놓은 그림"><span style="top:0">원음</span><span style="top:33.33%">/아/ 보호</span><span style="top:66.66%">/ㅁ/ 보호</span></figure>
+<p class="mu sm" style="margin-top:8px">입 부분을 같은 4개 시점에서 잘라 놓았습니다. 위에서 고른 클립을 따라 바뀝니다.</p>
+</div>
+</section>
+
+<section class="band" id="cause">
+<div class="w">
+<h2>보컬 분리가 목표를 깬 경우는 9개 중 2개뿐이라, 실패를 다 설명하지는 못합니다</h2>
+<div class="two">
+<div>
+<h3>보컬 분리 전후의 목표 유사도</h3>
+<p class="mu sm">Hallo는 음성을 wav2vec에 넣기 전에 보컬 분리(Kim_Vocal_2)를 거칩니다. 보호 최적화는 이 단계를 보지 못합니다. 값은 프레임별 목표 유사도(cos)의 5–12층 평균입니다. 빈 원은 분리 전, 찬 원은 분리 후이며, 원음은 0.15–0.23입니다.</p>
+<div id="sep"></div>
+<ul class="sm" style="margin-top:16px">
+<li>0031 /아/는 0.98에서 0.72로 떨어졌고, 실제로 입이 벌어지지 않았습니다. 분리 손실과 실패가 맞아떨어지는 경우입니다.</li>
+<li>0063 /ㅁ/는 0.43까지 떨어졌지만 g는 원음보다 낮았습니다(0.134 대 0.152).</li>
+<li>0063 /아/는 분리 뒤에도 0.93을 유지했는데 입이 원음보다 덜 벌어졌고(0.112 대 0.152), 0031 /ㅁ/도 0.92를 유지했지만 차이가 없었습니다.</li>
+</ul>
+</div>
+<div>
+<h3>층별 유사도 (최적화 종료 시, 9개 평균)</h3>
+<p class="mu sm">Hallo는 wav2vec 12층을 모두 씁니다. 1–4층은 목표 쪽으로 덜 끌려가고(평균 0.70, 5–12층은 0.93), 원음과의 유사도가 더 많이 남습니다(0.33, 5–12층은 0.21).</p>
+<div class="ly" id="ly"></div>
+<p class="sm" style="margin-top:16px">맨 위 그래프에서 0031과 0063의 보호 곡선은 원음 곡선이 내려가는 시점에 같이 내려갑니다. 원래 말의 타이밍이 남아 있다는 뜻입니다. 앞쪽 층이 그 통로일 수 있지만 아직 검증하지 않은 추정입니다.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="audio">
+<div class="w">
+<h2>음질은 우리 MUTE 재현과 비슷한 수준입니다</h2>
+<div class="two">
+<div class="st" id="stoi"></div>
+<div>
+<p>잡음 한도(Linf 0.004)는 MUTE와 같고, SNR은 19.2–20.2 dB입니다. STOI는 0072가 0.956–0.958, 0031이 0.969–0.970으로 우리 MUTE 재현(0.896)보다 높습니다.</p>
+<p>0063만 0.871–0.885로 낮은데, 목표음과 상관없이 세 조건 모두 낮으므로 클립 특성으로 보입니다.</p>
+<p class="mu sm">PESQ는 아직 측정하지 않았습니다. MUTE 논문의 TH1KH STOI는 0.936입니다.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="method">
+<div class="w">
+<h2>방법: 인코더만 써서 프레임마다 목표 소리 쪽으로 당겼습니다</h2>
+<dl>
+<dt>클립</dt><dd>TH1KH 개발용 0072, 0031, 0063의 앞 5초입니다. 평가용 50개와 겹치지 않는 36개 중에서 골랐습니다. 초상은 영상 첫 프레임을 512×512로 줄여 썼습니다.</dd>
+<dt>목표음</dt><dd>녹음이 없어 포먼트 합성(Klatt 직렬 방식)으로 만들었습니다. 원음과 음량(RMS)을 맞췄습니다.
+<ul class="sm" style="margin-top:6px">
+<li>/아/: F1 730 Hz, F2 1090 Hz</li>
+<li>/ㅁ/: F1 270 Hz에 1000 Hz 반공명을 더하고 1.8 kHz 저역통과</li>
+<li>/ə/: F1 500 Hz, F2 1500 Hz</li>
+<li>공통: 기본 주파수 120 Hz, 4.5 Hz 비브라토</li>
+</ul></dd>
+<dt>손실</dt><dd>L = 층·프레임 평균 (1 − cos(z(x′), z(목표))) + 5 × STFT 일관성 손실입니다. z는 wav2vec2 12층의 25 fps 은닉 상태입니다. MUTE의 손실은 발화 전체를 한 벡터로 비교하지만, 이번 손실은 프레임마다 비교합니다. STFT 손실과 오디오 정규화는 MUTE 코드를 그대로 옮겼습니다.</dd>
+<dt>최적화</dt><dd>PGD, ε 0.004, 보폭 0.0002, 200단계, 균등 초기화, 부호 경사입니다. RTX 3090 Ti에서 클립당 약 7초 걸렸습니다.</dd>
+<dt>렌더</dt><dd>Hallo(8fd7c57)로 시드 42를 썼고, 5초 영상 하나에 430–440초 걸렸습니다. 클립마다 6개씩 18개를 만들었습니다.
+<ul class="sm" style="margin-top:6px">
+<li>원음</li>
+<li>보호 음성 3개(/아/, /ㅁ/, /ə/)</li>
+<li>합성 목표음을 그대로 넣은 확인용 2개(/아/, /ㅁ/)</li>
+</ul></dd>
+<dt>측정</dt><dd>MediaPipe FaceLandmarker로 프레임마다 얼굴 점을 찍었습니다.
+<ul class="sm" style="margin-top:6px">
+<li>g: 점 13–14 간격 ÷ 점 33–263 간격</li>
+<li>D: g(/아/) − g(/ㅁ/)</li>
+<li>입 움직임: |Δg|의 평균</li>
+</ul>
+SyncNet은 아직 돌리지 않았습니다.</dd>
+</dl>
+<h3 style="margin-top:20px">합성 목표음 (0072 음량 기준)</h3>
+<div class="au">
+<div>/아/<br><audio controls preload="none" src="a/target_a.wav"></audio></div>
+<div>/ㅁ/<br><audio controls preload="none" src="a/target_m.wav"></audio></div>
+<div>/ə/<br><audio controls preload="none" src="a/target_schwa.wav"></audio></div>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="next">
+<div class="w">
+<h2>다음은 실제 녹음으로 같은 3개 클립을 다시 돌리는 것이 가장 빠른 확인입니다</h2>
+<div class="three">
+<div>
+<h3>한계</h3>
+<ul class="sm">
+<li>클립 3개, 시드 1개라 경향만 볼 수 있습니다.</li>
+<li>목표음이 합성음입니다.</li>
+<li>Hallo 하나만 돌렸고, 블랙박스 생성기 3종은 아직입니다.</li>
+<li>SyncNet, PESQ, MUTE 기준선, 이탈형 기준선이 없습니다.</li>
+<li>발화 음량과의 상관 지표는 움직임이 작을 때 높게 나오는 경우가 있어(0072 /ㅁ/ 0.36) 쓰지 않았습니다. 진폭을 반영하는 지표로 바꿔야 합니다.</li>
+</ul>
+</div>
+<div>
+<h3>이 PC에서 바로 해 볼 실험</h3>
+<ol class="sm">
+<li>/아/, /ㅁ/, /ə/를 한 사람이 각 10초씩 녹음해, 같은 3개 클립으로 다시 돌립니다(약 1시간).</li>
+<li>보컬 분리를 흉내 낸 단계를 최적화에 넣거나 앞쪽 층 가중치를 높여, 남은 말 타이밍을 줄입니다(몇 시간).</li>
+<li>개발용 36개 중 10개 정도로 늘립니다.</li>
+</ol>
+</div>
+<div>
+<h3 class="note">본 실험 전에 정할 것</h3>
+<ol class="sm">
+<li>목표음 녹음자와 인원. 계획서는 3명을 권하고, 최소 2명입니다.</li>
+<li>블랙박스 통과 기준. 제안은 3종 중 2종입니다.</li>
+<li>시드 수. 1개면 약 5–6일, 3개면 약 8–9일 걸립니다.</li>
+<li>TH1KH 분할. 제안은 개발용 36개, 평가용 50개입니다.</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="files">
+<div class="w">
+<h2>파일</h2>
+<ul class="sm">
+<li>실험 코드는 <code>followup/</code>에서 확인할 수 있습니다.</li>
+<li>영상은 실험 폴더의 <code>videos/</code>에 있습니다.</li>
+<li>측정 기록은 <code>logs/</code>의 <code>measure_all.json</code>, <code>protect.jsonl</code>, <code>audio_quality.json</code>, <code>check_separator.txt</code>에 저장됩니다.</li>
+<li>Windows에서 MediaPipe 0.10.35를 사용했으며 Hallo가 쓰지 않는 InsightFace 마스크 모듈은 설치에서 제외했습니다.</li>
+</ul>
+<details>
+<summary>전체 측정값 (영상 18개)</summary>
+<div class="scroll"><table id="tbl"><thead><tr><th>클립</th><th>조건</th><th>g 평균</th><th>g 표준편차</th><th>입 움직임</th><th>원음 대비</th><th>음량 상관</th><th>jawOpen 평균</th></tr></thead><tbody></tbody></table></div>
+</details>
+<footer style="margin-top:32px">이 페이지는 <code>followup/make_report.py</code>가 파일럿 로그에서 만듭니다.</footer>
+</div>
+</section>
+
+<script>
+{
+const D=/*DATA*/null;
+const C=['0072','0031','0063'];
+const K={clean:{n:'원음',c:'var(--cl)',w:1.6},art_a:{n:'/아/ 보호',c:'var(--sky)',w:2.4},art_m:{n:'/ㅁ/ 보호',c:'var(--pk)',w:2.4},art_schwa:{n:'/ə/ 보호',c:'#ffffff',w:1.6,d:'6 4'},rawtarget_a:{n:'목표음 /아/',c:'var(--sky)',w:1.6,d:'2 3'},rawtarget_m:{n:'목표음 /ㅁ/',c:'var(--pk)',w:1.6,d:'2 3'}};
+const PH={a:'/아/',m:'/ㅁ/',schwa:'/ə/'};
+const on=new Set(['clean','art_a','art_m']);
+const f3=x=>x.toFixed(3), sg=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(3), mi=x=>(x<0?'−':'+')+Math.abs(x);
+const S=(c,k)=>D.s[c+'_'+k];
+const pct=(c,k)=>Math.round(100*(S(c,k).g_motion/S(c,'clean').g_motion-1));
+const dP=c=>S(c,'art_a').g_mean-S(c,'art_m').g_mean, dR=c=>S(c,'rawtarget_a').g_mean-S(c,'rawtarget_m').g_mean;
+const $=id=>document.getElementById(id);
+let ymax=0;for(const v of Object.values(D.g))for(const x of v)if(x!=null&&x>ymax)ymax=x;ymax=Math.ceil(ymax*20)/20;
+
+for(const c of C)$('d'+c).textContent=sg(dP(c));
+$('kd').textContent=sg(dP('0072'));
+const sw=C.map(c=>pct(c,'art_schwa'));$('ks').textContent=Math.min(...sw.map(Math.abs))+'–'+Math.max(...sw.map(Math.abs))+'%';
+const st=D.aq.map(r=>r.stoi);$('kq').textContent=Math.min(...st).toFixed(2)+'–'+Math.max(...st).toFixed(2);
+
+function draw(){
+  C.forEach((c,i)=>{
+    const svg=$('s'+c),W=svg.clientWidth,H=+svg.dataset.h,L=34,R=96,T=6,B=i==2?24:6,pw=W-L-R,ph=H-T-B;
+    if(pw<40)return;
+    svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    const x=j=>L+pw*j/124,y=v=>T+ph*(1-v/ymax);
+    let s='';
+    for(let t=0;t<=5;t++)s+=`<line x1="${L+pw*t/5}" x2="${L+pw*t/5}" y1="${T}" y2="${T+ph}" stroke="rgba(255,255,255,.07)"/>`;
+    for(let v=0;v<=ymax+1e-9;v+=0.1){s+=`<line x1="${L}" x2="${L+pw}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,${v?0.1:0.3})"/>`;if(ph>60||v==0)s+=`<text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v.toFixed(1)}</text>`}
+    if(i==2)for(let t=0;t<=5;t++)s+=`<text x="${L+pw*t/5}" y="${H-4}" text-anchor="middle">${t}${t==5?' 초':''}</text>`;
+    const labs=[];
+    for(const k of Object.keys(K)){
+      if(!on.has(k))continue;const v=D.g[c+'_'+k];if(!v)continue;
+      let d='',pen=false;v.forEach((g,j)=>{if(g==null){pen=false;return}d+=(pen?'L':'M')+x(j).toFixed(1)+' '+y(g).toFixed(1);pen=true});
+      s+=`<path d="${d}" fill="none" stroke="${K[k].c}" stroke-width="${K[k].w}" ${K[k].d?`stroke-dasharray="${K[k].d}"`:''} stroke-linejoin="round"/>`;
+      const tail=v.slice(-8).filter(g=>g!=null);labs.push({k,y:y(tail.reduce((a,b)=>a+b,0)/tail.length)});
+    }
+    labs.sort((a,b)=>a.y-b.y);
+    for(let j=0;j<labs.length;j++){labs[j].y=Math.max(labs[j].y,j?labs[j-1].y+15:T+5)}
+    for(let j=labs.length-1;j>=0;j--){labs[j].y=Math.min(labs[j].y,j<labs.length-1?labs[j+1].y-15:T+ph)}
+    for(const l of labs)s+=`<text x="${L+pw+8}" y="${l.y+4}" style="fill:${K[l.k].c}">${K[l.k].n}</text>`;
+    svg.innerHTML=s;
+  });
+}
+$('tg').innerHTML=Object.keys(K).map(k=>`<button data-k="${k}" aria-pressed="${on.has(k)}"><i style="border-color:${K[k].c};${K[k].d?'border-top-style:dashed':''}"></i>${K[k].n}</button>`).join('');
+$('tg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);b.setAttribute('aria-pressed',on.has(k));draw()});
+const heroRO=new ResizeObserver(draw);heroRO.observe($('hero'));
+
+/* D bars */
+{
+  const lo=-0.03,hi=0.11,P=v=>(v-lo)/(hi-lo)*100,z=P(0);
+  const bar=(v,col)=>{const p=P(v),a=Math.min(z,p),w=Math.abs(p-z);
+    const lab=v>=0?`left:calc(${p}% + 6px)`:`right:calc(${100-p}% + 6px)`;
+    return `<div class="tr zero" style="--z:${z}%"><i style="left:${a}%;width:${w}%;background:${col}"></i><b style="${lab}">${sg(v)}</b></div>`};
+  $('dbars').innerHTML=C.map(c=>`<div class="grp"><h4>${c}</h4>
+    <div class="br"><span class="mu">목표음 그대로</span>${bar(dR(c),'rgba(255,255,255,.3)')}</div>
+    <div class="br"><span>보호 음성</span>${bar(dP(c),'#fff')}</div></div>`).join('');
+}
+/* motion bars */
+{
+  const ks=['art_a','art_m','art_schwa','rawtarget_a','rawtarget_m'];
+  $('mbars').innerHTML=C.map(c=>`<div class="grp"><h4>${c}</h4>${ks.map(k=>{const p=pct(c,k),raw=k.startsWith('raw');
+    return `<div class="br" style="grid-template-columns:6.2em minmax(0,1fr)"><span class="${raw?'mu':''}">${K[k].n}</span><div class="tr"><i style="left:0;width:${Math.abs(p)}%;background:${K[k].c};opacity:${raw?0.35:1}"></i><b style="left:calc(${Math.abs(p)}% + 6px)">${mi(p)}%</b></div></div>`}).join('')}</div>`).join('');
+}
+/* videos */
+{
+  const ks=Object.keys(K);let cur='0072';
+  const show=c=>{cur=c;
+    $('vt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==c));
+    $('vg').innerHTML=ks.map(k=>{const s=S(c,k),p=pct(c,k);
+      return `<figure><video src="v/${c}_${k}.mp4" controls preload="metadata" playsinline></video><figcaption><b style="color:${K[k].c}">${K[k].n}</b>${k.startsWith('raw')?' <span class="mu">(확인용)</span>':''}<br><span class="mu">g ${f3(s.g_mean)} · 입 움직임 ${k=='clean'?f3(s.g_motion):mi(p)+'%'}</span></figcaption></figure>`}).join('');
+    $('crop').src=`img/${c}_mouth.png`;
+  };
+  $('vt').innerHTML=C.map(c=>`<button data-c="${c}" aria-pressed="false">${c}</button>`).join('');
+  $('vt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.c)});
+  $('pa').addEventListener('click',()=>{for(const v of $('vg').querySelectorAll('video')){v.muted=true;v.currentTime=0;v.play().catch(()=>{})}});
+  $('ps').addEventListener('click',()=>{for(const v of $('vg').querySelectorAll('video'))v.pause()});
+  show(cur);
+}
+/* separator dumbbells */
+{
+  const lo=0.3,hi=1.0,P=v=>(v-lo)/(hi-lo)*72;
+  $('sep').innerHTML=D.sep.map(r=>{const a=P(r.pre),b=P(r.post),drop=r.pre-r.post>0.2,col=drop?'var(--pk)':'var(--sky)';
+    return `<div class="br"><span>${r.c} ${PH[r.ph]||r.ph}</span><div class="db"><s style="left:${Math.min(a,b)}%;width:${Math.abs(a-b)}%;background:${col}"></s><u style="left:${a}%"></u><em style="left:${b}%;background:${col}"></em><b style="left:calc(${Math.max(a,b)}% + 12px)" class="${drop?'':'mu'}">${r.pre.toFixed(2)} → ${r.post.toFixed(2)}</b></div></div>`}).join('');
+}
+/* per-layer */
+{
+  const t=D.layers.tgt,c=D.layers.cln;
+  let s=`<span></span><span class="mu">목표와 유사도</span><span class="mu">원음과 유사도</span>`;
+  t.forEach((v,i)=>{s+=`<span class="mu">${i+1}층</span><div class="tr"><i style="left:0;width:${v*80}%;background:${i<4?'var(--pk)':'var(--sky)'}"></i><b style="left:calc(${v*80}% + 5px)">${v.toFixed(2)}</b></div><div class="tr"><i style="left:0;width:${c[i]*80}%;background:var(--cl);opacity:.6"></i><b style="left:calc(${c[i]*80}% + 5px)">${c[i].toFixed(2)}</b></div>`});
+  $('ly').innerHTML=s;
+}
+/* STOI */
+{
+  const lo=0.8,hi=1.0,P=v=>(v-lo)/(hi-lo)*85,m1=P(0.896),m2=P(0.936);
+  let s=`<div class="br hd" style="--m1:${m1}%;--m2:${m2}%"><span></span><div class="tr"><b style="left:${m1}%">MUTE 재현 0.896</b></div></div>`;
+  s+=`<div class="br hd"><span></span><div class="tr"><b style="left:${m2}%">MUTE 논문 0.936</b></div></div>`;
+  s+=D.aq.map(r=>`<div class="br" style="--m1:${m1}%;--m2:${m2}%"><span>${r.c} ${PH[r.ph]||r.ph}</span><div class="tr"><i style="left:0;width:${P(r.stoi)}%;background:${r.c=='0063'?'var(--pk)':'#fff'}"></i><b style="left:calc(${P(r.stoi)}% + 6px)">${r.stoi.toFixed(3)} · ${r.snr} dB</b></div></div>`).join('');
+  $('stoi').innerHTML=`<h3>STOI와 SNR</h3><p class="mu sm">가로축은 STOI 0.80–1.00이고, 세로선은 기준값입니다.</p>`+s;
+}
+/* full table */
+{
+  const ks=Object.keys(K),tb=$('tbl').tBodies[0];
+  tb.innerHTML=C.flatMap(c=>ks.map(k=>{const s=S(c,k);return `<tr><td>${c}</td><td>${K[k].n}</td><td>${f3(s.g_mean)}</td><td>${f3(s.g_std)}</td><td>${s.g_motion.toFixed(4)}</td><td>${k=='clean'?'':mi(pct(c,k))+'%'}</td><td>${s.corr_env.toFixed(2)}</td><td>${f3(s.jaw_mean)}</td></tr>`})).join('');
+}
+}
+</script>
+</body>
+</html>
