@@ -6,6 +6,10 @@ loss on lip-region features during the early denoising steps can disrupt audio�
 while preserving intelligible speech. The model weights stay frozen. The optimized input is the
 16 kHz waveform.
 
+See the [50 portrait assignments](portrait-pairs/assignments.csv) and the
+[reproduction guide (English / 한국어)](portrait-pairs/README.md) to check which
+images were used to optimize each waveform and which image was held out for testing.
+
 ## Experiment
 
 The evaluation uses 50 full-length TalkingHead-1KH clips with matched portraits and seed 42.
